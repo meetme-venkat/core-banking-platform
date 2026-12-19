@@ -1,0 +1,137 @@
+{
+ "category": "BAD_CHANGE",
+ "component": "ledger-service deploy 2.7.0 (datasource pool size 1, connection timeout 250 ms)",
+ "correct_remediation": "Roll back 2.7.0 (done by 2.7.1); add a deploy check that blocks pool sizes below the service's concurrency.",
+ "evidence_stats": {
+  "alerts": 3,
+  "logLines": 102485,
+  "metrics": 18,
+  "traces": 39
+ },
+ "expected_evidence": [
+  "deploys.json ledger-service 2.7.0 config_diff LEDGER_DB_POOL=1 at fault start",
+  "db_pool_max for ledger-service drops to 1; db_pool_pending > 0; db_connection_timeouts_rate > 0",
+  "http_server_5xx_rate on ledger-service /api/v1/postings",
+  "transfer_posting_unknown rises, recovers after 2.7.1"
+ ],
+ "fault": {
+  "end": "2026-12-19T04:36:53Z",
+  "start": "2026-12-19T04:33:36Z",
+  "steps": [
+   {
+    "action": "deploy",
+    "at": "2026-12-19T04:32:51Z",
+    "deploy": {
+     "author": "ci-bot",
+     "config_diff": {
+      "FEATURE_STATEMENT_EXPORT": {
+       "to": "true"
+      }
+     },
+     "finished": 1797654788.0113237,
+     "note": "statement export flag",
+     "pipeline": "deploy-account-service",
+     "service": "account-service",
+     "ts": 1797654771.3979797,
+     "version": "1.4.1"
+    },
+    "env": {
+     "FEATURE_STATEMENT_EXPORT": "true"
+    },
+    "note": "statement export flag",
+    "service": "account-service",
+    "version": "1.4.1"
+   },
+   {
+    "action": "deploy",
+    "at": "2026-12-19T04:33:36Z",
+    "deploy": {
+     "author": "ci-bot",
+     "config_diff": {
+      "LEDGER_DB_POOL": {
+       "to": "1"
+      },
+      "SPRING_DATASOURCE_HIKARI_CONNECTIONTIMEOUT": {
+       "to": "250"
+      }
+     },
+     "finished": 1797654833.2719455,
+     "note": "tune datasource for smaller pods",
+     "pipeline": "deploy-ledger-service",
+     "service": "ledger-service",
+     "ts": 1797654816.3981113,
+     "version": "2.7.0"
+    },
+    "env": {
+     "LEDGER_DB_POOL": "1",
+     "SPRING_DATASOURCE_HIKARI_CONNECTIONTIMEOUT": "250"
+    },
+    "note": "tune datasource for smaller pods",
+    "service": "ledger-service",
+    "version": "2.7.0"
+   },
+   {
+    "action": "deploy",
+    "at": "2026-12-19T04:36:36Z",
+    "deploy": {
+     "author": "ci-bot",
+     "config_diff": {},
+     "finished": 1797655013.282555,
+     "note": "rollback datasource tuning",
+     "pipeline": "deploy-ledger-service",
+     "service": "ledger-service",
+     "ts": 1797654996.398414,
+     "version": "2.7.1"
+    },
+    "env": {},
+    "note": "rollback datasource tuning",
+    "service": "ledger-service",
+    "version": "2.7.1"
+   }
+  ]
+ },
+ "impact": {
+  "completedWithoutPosting": 0,
+  "ledgerDuplicatePostingKeys": 0,
+  "ledgerUnbalancedPostings": 0,
+  "openTransfersAtEnd": 8490,
+  "transfers": [
+   {
+    "count": 24448,
+    "failureCode": null,
+    "status": "COMPLETED"
+   },
+   {
+    "count": 8507,
+    "failureCode": null,
+    "status": "POSTING_UNKNOWN"
+   },
+   {
+    "count": 1056,
+    "failureCode": "TRANSFER_DEPENDENCY_UNAVAILABLE",
+    "status": "FAILED"
+   },
+   {
+    "count": 521,
+    "failureCode": "TRANSFER_INSUFFICIENT_FUNDS",
+    "status": "REJECTED"
+   },
+   {
+    "count": 160,
+    "failureCode": null,
+    "status": "IN_REVIEW"
+   }
+  ]
+ },
+ "mechanism": "Deploy 2.7.0 of ledger-service cut the Hikari pool to 1 connection with a 250 ms acquire timeout. Under normal load, requests and the outbox relay queued for the single connection; many timed out acquiring it and returned 500. transfer-service treated ledger 5xx as unknown outcome (POSTING_UNKNOWN) and settled them later by idempotent re-post. Rolled back by 2.7.1.",
+ "not_the_cause": [
+  "account-service deploy 1.4.1 (feature flag only; its restart causes a short TRANSFER_DEPENDENCY_UNAVAILABLE blip that clears before the ledger deploy)",
+  "kafka",
+  "network"
+ ],
+ "red_herrings": [
+  "account-service deploy 1.4.1"
+ ],
+ "scenario": "bad-deploy-ledger-pool",
+ "title": "Ledger deploy shrinks the database connection pool"
+}

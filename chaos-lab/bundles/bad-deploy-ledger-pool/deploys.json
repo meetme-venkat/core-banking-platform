@@ -1,0 +1,43 @@
+[
+ {
+  "ts": "2026-12-19T04:32:51Z",
+  "finished": "2026-12-19T04:33:08Z",
+  "service": "account-service",
+  "version": "1.4.1",
+  "author": "ci-bot",
+  "pipeline": "deploy-account-service",
+  "config_diff": {
+   "FEATURE_STATEMENT_EXPORT": {
+    "to": "true"
+   }
+  },
+  "note": "statement export flag"
+ },
+ {
+  "ts": "2026-12-19T04:33:36Z",
+  "finished": "2026-12-19T04:33:53Z",
+  "service": "ledger-service",
+  "version": "2.7.0",
+  "author": "ci-bot",
+  "pipeline": "deploy-ledger-service",
+  "config_diff": {
+   "LEDGER_DB_POOL": {
+    "to": "1"
+   },
+   "SPRING_DATASOURCE_HIKARI_CONNECTIONTIMEOUT": {
+    "to": "250"
+   }
+  },
+  "note": "tune datasource for smaller pods"
+ },
+ {
+  "ts": "2026-12-19T04:36:36Z",
+  "finished": "2026-12-19T04:36:53Z",
+  "service": "ledger-service",
+  "version": "2.7.1",
+  "author": "ci-bot",
+  "pipeline": "deploy-ledger-service",
+  "config_diff": {},
+  "note": "rollback datasource tuning"
+ }
+]

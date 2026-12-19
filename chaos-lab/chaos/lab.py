@@ -5,7 +5,7 @@
 
 Bundle layout (what the RCA agent may read):    bundles/<id>/{incident.json, alerts.json, deploys.json,
     metrics/*.csv, logs.jsonl, traces/, manifest.json}
-Sealed (only the scorer reads it):             bundles/<id>/sealed/{truth.json, workload.jsonl}
+Sealed (only the scorer reads it):             bundles/<id>/sealed/{truth.json, workload.jsonl.gz}
 """
 import glob
 import hashlib
@@ -68,6 +68,8 @@ def run(path, tokens, owners):
 
     stats = collect.collect(bundle, window_start, window_end)
     _gzip(os.path.join(bundle, "logs.jsonl"))  # bundles are committed as the benchmark; plain logs are ~15 MB each
+    if os.path.exists(os.path.join(sealed, "workload.jsonl")):
+        _gzip(os.path.join(sealed, "workload.jsonl"))
     deploys = [json.loads(l) for l in open(faults.DEPLOYS)][deploys_before:] if os.path.exists(faults.DEPLOYS) else []
     with open(os.path.join(bundle, "deploys.json"), "w") as f:
         json.dump([{**d, "ts": iso(d["ts"]), "finished": iso(d["finished"])} for d in deploys], f, indent=1)

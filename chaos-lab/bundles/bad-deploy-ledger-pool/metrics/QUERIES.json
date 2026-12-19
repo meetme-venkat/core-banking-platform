@@ -1,0 +1,20 @@
+{
+ "up": "up{job=\"core-banking\"}",
+ "transfer_outcomes_rate": "sum by (outcome) (rate(banking_transfer_outcomes_total[1m]))",
+ "transfer_failures_rate": "sum by (failureCode) (rate(banking_transfer_failures_total[1m]))",
+ "transfer_posting_unknown": "max(banking_transfer_posting_unknown)",
+ "outbox_pending": "max by (service) (banking_outbox_pending)",
+ "outbox_oldest_age_seconds": "max by (service) (banking_outbox_oldest_age_seconds)",
+ "ledger_invariant_violations": "max by (invariant) (banking_ledger_invariant_violations)",
+ "circuit_breaker_state": "max by (name, state) (resilience4j_circuitbreaker_state)",
+ "http_server_p99_seconds": "histogram_quantile(0.99, sum by (service, uri, le) (rate(http_server_requests_seconds_bucket[1m])))",
+ "http_server_5xx_rate": "sum by (service, uri) (rate(http_server_requests_seconds_count{status=~\"5..\"}[1m]))",
+ "http_server_rate": "sum by (service) (rate(http_server_requests_seconds_count[1m]))",
+ "http_client_p99_seconds": "histogram_quantile(0.99, sum by (service, client_name, le) (rate(http_client_requests_seconds_bucket[1m])))",
+ "http_client_errors_rate": "sum by (service, client_name, outcome) (rate(http_client_requests_seconds_count{outcome!=\"SUCCESS\"}[1m]))",
+ "db_pool_active": "max by (service) (hikaricp_connections_active)",
+ "db_pool_pending": "max by (service) (hikaricp_connections_pending)",
+ "db_pool_max": "max by (service) (hikaricp_connections_max)",
+ "db_connection_timeouts_rate": "sum by (service) (rate(hikaricp_connections_timeout_total[1m]))",
+ "jvm_process_cpu": "max by (service) (process_cpu_usage)"
+}

@@ -1,0 +1,71 @@
+{
+ "category": "DEPENDENCY_DOWN",
+ "component": "fraud-risk-service (risk decisions)",
+ "correct_remediation": "Restore the risk service. Failed transfers are final and safe (posted=false); customers retry.",
+ "evidence_stats": {
+  "alerts": 3,
+  "logLines": 22585,
+  "metrics": 18,
+  "traces": 30
+ },
+ "expected_evidence": [
+  "transfer_failures_rate failureCode=TRANSFER_RISK_UNAVAILABLE",
+  "circuit_breaker_state name=fraud-risk-service open",
+  "transfer-service logs 'Risk unavailable ... errorCode=TRANSFER_RISK_UNAVAILABLE'",
+  "no change in ledger posting errors"
+ ],
+ "fault": {
+  "end": "2026-12-19T04:29:58Z",
+  "start": "2026-12-19T04:28:18Z",
+  "steps": [
+   {
+    "action": "stop",
+    "at": "2026-12-19T04:28:18Z",
+    "target": "risk-stub"
+   },
+   {
+    "action": "start",
+    "at": "2026-12-19T04:29:58Z",
+    "target": "risk-stub"
+   }
+  ]
+ },
+ "impact": {
+  "completedWithoutPosting": 0,
+  "ledgerDuplicatePostingKeys": 0,
+  "ledgerUnbalancedPostings": 0,
+  "openTransfersAtEnd": 0,
+  "transfers": [
+   {
+    "count": 5700,
+    "failureCode": null,
+    "status": "COMPLETED"
+   },
+   {
+    "count": 5420,
+    "failureCode": "TRANSFER_RISK_UNAVAILABLE",
+    "status": "FAILED"
+   },
+   {
+    "count": 115,
+    "failureCode": "TRANSFER_INSUFFICIENT_FUNDS",
+    "status": "REJECTED"
+   },
+   {
+    "count": 34,
+    "failureCode": null,
+    "status": "IN_REVIEW"
+   }
+  ]
+ },
+ "mechanism": "The risk decision service was down. transfer-service fails closed: every transfer stopped at VALIDATED and was FAILED with TRANSFER_RISK_UNAVAILABLE, before any posting. No money moved for those transfers; customers saw failures.",
+ "not_the_cause": [
+  "ledger-service",
+  "account-service",
+  "kafka",
+  "database"
+ ],
+ "red_herrings": [],
+ "scenario": "risk-outage",
+ "title": "Risk decision service down"
+}

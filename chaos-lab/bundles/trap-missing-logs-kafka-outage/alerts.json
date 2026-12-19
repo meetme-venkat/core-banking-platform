@@ -1,0 +1,25 @@
+[
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "OutboxBacklog",
+   "alertstate": "firing",
+   "service": "transfer-service",
+   "severity": "high"
+  },
+  "firstSeen": "2026-12-19T04:25:05Z",
+  "lastSeen": "2026-12-19T04:25:35Z"
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "TransferFailureSpike",
+   "alertstate": "firing",
+   "domain": "transfer",
+   "failureCode": "TRANSFER_INSUFFICIENT_FUNDS",
+   "severity": "medium"
+  },
+  "firstSeen": "2026-12-19T04:23:25Z",
+  "lastSeen": "2026-12-19T04:25:35Z"
+ }
+]

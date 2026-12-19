@@ -1,0 +1,50 @@
+{
+ "category": "NO_INCIDENT",
+ "component": "none",
+ "correct_remediation": "No incident. Answer the customer: the transfer exceeded the available balance.",
+ "evidence_stats": {
+  "alerts": 1,
+  "logLines": 19396,
+  "metrics": 18,
+  "traces": 30
+ },
+ "expected_evidence": [
+  "all services up, no alerts firing",
+  "failures only TRANSFER_INSUFFICIENT_FUNDS at a steady low rate, before and during the window"
+ ],
+ "fault": {
+  "end": "2026-12-19T04:47:22Z",
+  "start": "2026-12-19T04:47:22Z",
+  "steps": []
+ },
+ "impact": {
+  "completedWithoutPosting": 0,
+  "ledgerDuplicatePostingKeys": 0,
+  "ledgerUnbalancedPostings": 0,
+  "openTransfersAtEnd": 0,
+  "transfers": [
+   {
+    "count": 9386,
+    "failureCode": null,
+    "status": "COMPLETED"
+   },
+   {
+    "count": 208,
+    "failureCode": "TRANSFER_INSUFFICIENT_FUNDS",
+    "status": "REJECTED"
+   },
+   {
+    "count": 48,
+    "failureCode": null,
+    "status": "IN_REVIEW"
+   }
+  ]
+ },
+ "mechanism": "No fault was injected. A small share of transfers is rejected with TRANSFER_INSUFFICIENT_FUNDS, which is correct behaviour for amounts above the balance. All services healthy, no alerts.",
+ "not_the_cause": [
+  "every service"
+ ],
+ "red_herrings": [],
+ "scenario": "clean-no-fault",
+ "title": "No fault; customer complaint about a rejected transfer"
+}

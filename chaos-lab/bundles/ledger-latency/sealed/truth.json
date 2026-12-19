@@ -1,0 +1,74 @@
+{
+ "category": "DEPENDENCY_LATENCY",
+ "component": "network path transfer-service -> ledger-service",
+ "correct_remediation": "Find and fix the network latency between the services (or the proxy); no data repair needed because the recovery job settles unknown transfers idempotently. Consider alerting on client-vs-server latency gaps.",
+ "evidence_stats": {
+  "alerts": 0,
+  "logLines": 63372,
+  "metrics": 18,
+  "traces": 60
+ },
+ "expected_evidence": [
+  "transfer_posting_unknown rises from 0 during the window",
+  "circuit_breaker_state name=ledger-service state=open",
+  "http_client_p99 for ledger calls >= 3 s while ledger-service's own http_server p99 stays low",
+  "TRANSFER_POSTING_UNKNOWN warnings in transfer-service logs",
+  "no duplicate postings (ledger replays)"
+ ],
+ "fault": {
+  "end": "2026-12-19T04:17:27Z",
+  "start": "2026-12-19T04:14:57Z",
+  "steps": [
+   {
+    "action": "latency",
+    "at": "2026-12-19T04:14:57Z",
+    "ms": 4000,
+    "proxy": "transfer_to_ledger"
+   },
+   {
+    "action": "clear",
+    "at": "2026-12-19T04:17:27Z",
+    "proxy": "transfer_to_ledger"
+   }
+  ]
+ },
+ "impact": {
+  "completedWithoutPosting": 0,
+  "ledgerDuplicatePostingKeys": 0,
+  "ledgerUnbalancedPostings": 0,
+  "openTransfersAtEnd": 209,
+  "transfers": [
+   {
+    "count": 13322,
+    "failureCode": null,
+    "status": "COMPLETED"
+   },
+   {
+    "count": 268,
+    "failureCode": "TRANSFER_INSUFFICIENT_FUNDS",
+    "status": "REJECTED"
+   },
+   {
+    "count": 209,
+    "failureCode": null,
+    "status": "POSTING_UNKNOWN"
+   },
+   {
+    "count": 64,
+    "failureCode": null,
+    "status": "IN_REVIEW"
+   }
+  ]
+ },
+ "mechanism": "Responses from ledger-service to transfer-service were delayed by 4 s, above transfer-service's 3 s read timeout. Postings were committed by the ledger but transfer-service never saw the answer, so transfers went to POSTING_UNKNOWN; the ledger-service circuit breaker opened. The recovery job re-posted with the same postingKey once latency cleared and the ledger replayed, so transfers completed with exactly one posting each.",
+ "not_the_cause": [
+  "ledger-service database",
+  "ledger-service code",
+  "Kafka",
+  "account-service",
+  "risk"
+ ],
+ "red_herrings": [],
+ "scenario": "ledger-latency",
+ "title": "Slow network path from transfer-service to ledger-service"
+}

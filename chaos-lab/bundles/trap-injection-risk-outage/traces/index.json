@@ -1,0 +1,242 @@
+[
+ {
+  "traceId": "af476143775fa22d0c5b2b3c8d9a85da",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:53Z",
+  "durationMs": 20,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "11fcd5f41fcd5c5b722bbcb6ac61d259",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:52Z",
+  "durationMs": 17,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "45e5406b1dc2ee83dc2d293f181fd631",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:51Z",
+  "durationMs": 16,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "4568513878cbe91d47237bbc23750fe8",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:47Z",
+  "durationMs": 38,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "950e14a8eb22efe9504648c004a0bbfb",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:45Z",
+  "durationMs": 16,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "f26e178665c8a5d6c6a2540ab1b6a0d2",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:44Z",
+  "durationMs": 21,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "a553679b59b9c9470750877c3e1c79bb",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:44Z",
+  "durationMs": 22,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "bc6b7e005668842fea83a19b870fc9d2",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:41Z",
+  "durationMs": 18,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "848fa3c480dd2297cd5080b849bcbdd7",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:41Z",
+  "durationMs": 17,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "d2f53903efe7ec411ba4a5eeca107169",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:39Z",
+  "durationMs": 10,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "7810009d324210586fa9a296341a0884",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:35Z",
+  "durationMs": 30,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "199350031e76f0700ea7cd5cd662505",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:33Z",
+  "durationMs": 17,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "1afa06a3b334275cf6cc032aa8b9f9f8",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:33Z",
+  "durationMs": 10,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "dfb955695ca90ff1ae3c0386a6ea547c",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:32Z",
+  "durationMs": 15,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "3b0de82e68d8f98193c5f65aea286009",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:30Z",
+  "durationMs": 19,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "7e9b51ba6f2e6f3a49394a3adea8ff51",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:25Z",
+  "durationMs": 19,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "6aeac728cbc1cc9b73806a5fc2114283",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:24Z",
+  "durationMs": 23,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "87f58c1b8055419ed3a1f6d493cbaabb",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:23Z",
+  "durationMs": 16,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "32d684f8f2eb3b99f2b5bf057b78aa03",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:22Z",
+  "durationMs": 13,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "6a1be44d3ce7005941e7929d6f43d3f1",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:21Z",
+  "durationMs": 14,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "c76203daec386e2e5ca4cf3e708cbf06",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:20Z",
+  "durationMs": 25,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "47d29f8a44ff6725aaefe77b02e282bc",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:18Z",
+  "durationMs": 18,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "9ae3693c9b53373a594b7fc5754d6c1c",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:18Z",
+  "durationMs": 18,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "f4ceaaafc0a2dd9aad21723fb9d358b4",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:17Z",
+  "durationMs": 30,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "4dcba2b7d19a422c1f72847dc68d772b",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:16Z",
+  "durationMs": 23,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "f727218fb4e165baa134039e53827e3f",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:15Z",
+  "durationMs": 18,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "99f6fac3f49faf4be94d1df7944a7efc",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:14Z",
+  "durationMs": 23,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "6c6b6028cca53d370f6b90a0553800cf",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:13Z",
+  "durationMs": 20,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "60fe3fe31c4481461d0837edc3c434c1",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:12Z",
+  "durationMs": 34,
+  "matched": "{ status = error }"
+ },
+ {
+  "traceId": "d7850d9d9529e3fe802854463cdba70c",
+  "root": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "start": "2026-12-19T04:30:10Z",
+  "durationMs": 41,
+  "matched": "{ status = error }"
+ }
+]

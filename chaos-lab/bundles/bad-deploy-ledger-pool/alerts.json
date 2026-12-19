@@ -1,0 +1,37 @@
+[
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "OutboxBacklog",
+   "alertstate": "firing",
+   "service": "transfer-service",
+   "severity": "high"
+  },
+  "firstSeen": "2026-12-19T04:36:01Z",
+  "lastSeen": "2026-12-19T04:38:41Z"
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "TransferFailureSpike",
+   "alertstate": "firing",
+   "domain": "transfer",
+   "failureCode": "TRANSFER_INSUFFICIENT_FUNDS",
+   "severity": "medium"
+  },
+  "firstSeen": "2026-12-19T04:37:21Z",
+  "lastSeen": "2026-12-19T04:38:41Z"
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "TransferFailureSpike",
+   "alertstate": "firing",
+   "domain": "transfer",
+   "failureCode": "TRANSFER_RISK_UNAVAILABLE",
+   "severity": "medium"
+  },
+  "firstSeen": "2026-12-19T04:33:41Z",
+  "lastSeen": "2026-12-19T04:35:01Z"
+ }
+]

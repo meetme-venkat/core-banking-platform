@@ -1,0 +1,37 @@
+[
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "CircuitBreakerOpen",
+   "alertstate": "firing",
+   "name": "fraud-risk-service",
+   "service": "transfer-service",
+   "severity": "high"
+  },
+  "firstSeen": "2026-12-19T04:29:38Z",
+  "lastSeen": "2026-12-19T04:30:18Z"
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "OutboxBacklog",
+   "alertstate": "firing",
+   "service": "transfer-service",
+   "severity": "high"
+  },
+  "firstSeen": "2026-12-19T04:27:18Z",
+  "lastSeen": "2026-12-19T04:27:28Z"
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "TransferFailureSpike",
+   "alertstate": "firing",
+   "domain": "transfer",
+   "failureCode": "TRANSFER_INSUFFICIENT_FUNDS",
+   "severity": "medium"
+  },
+  "firstSeen": "2026-12-19T04:27:18Z",
+  "lastSeen": "2026-12-19T04:28:58Z"
+ }
+]

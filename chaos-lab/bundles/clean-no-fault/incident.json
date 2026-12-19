@@ -1,0 +1,16 @@
+{
+ "id": "clean-no-fault",
+ "pagedAt": "2026-12-19T04:48:22Z",
+ "source": "ticket",
+ "text": "Customer complaint: 'my transfer was rejected, your system is broken'. Please check whether we have an incident.",
+ "window": {
+  "start": "2026-12-19T04:46:22Z",
+  "end": "2026-12-19T04:50:12Z"
+ },
+ "environment": "core-banking local stack (compose)",
+ "services": [
+  "account-service",
+  "ledger-service",
+  "transfer-service"
+ ]
+}

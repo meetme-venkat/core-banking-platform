@@ -1,0 +1,374 @@
+[
+ {
+  "service": "transfer-service",
+  "name": "authenticate bearertoken",
+  "spanId": "ddVR4hUUZ50=",
+  "parent": "Hfq622eEN5A=",
+  "startMs": 1797653642059,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "transfer-service",
+  "name": "security filterchain before",
+  "spanId": "Hfq622eEN5A=",
+  "parent": "MYtcC6veI9Y=",
+  "startMs": 1797653642059,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "transfer-service",
+  "name": "http post /api/v1/transfers",
+  "spanId": "MYtcC6veI9Y=",
+  "parent": null,
+  "startMs": 1797653642059,
+  "durationMs": 33,
+  "status": "UNSET",
+  "attributes": {
+   "method": "POST",
+   "outcome": "SUCCESS",
+   "status": "201",
+   "uri": "/api/v1/transfers",
+   "http.url": "/api/v1/transfers"
+  }
+ },
+ {
+  "service": "transfer-service",
+  "name": "authorize method",
+  "spanId": "t9TCxzW95LM=",
+  "parent": "Chbp9CDzgxQ=",
+  "startMs": 1797653642060,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "transfer-service",
+  "name": "secured request",
+  "spanId": "Chbp9CDzgxQ=",
+  "parent": "MYtcC6veI9Y=",
+  "startMs": 1797653642060,
+  "durationMs": 32,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "transfer-service",
+  "name": "authorize request",
+  "spanId": "HCjQZSP7DPg=",
+  "parent": "Hfq622eEN5A=",
+  "startMs": 1797653642060,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "transfer-service",
+  "name": "http get",
+  "spanId": "RwYaEz/oCWE=",
+  "parent": "Chbp9CDzgxQ=",
+  "startMs": 1797653642063,
+  "durationMs": 4,
+  "status": "UNSET",
+  "attributes": {
+   "client.name": "account-upstream",
+   "method": "GET",
+   "outcome": "SUCCESS",
+   "status": "200",
+   "uri": "/api/v1/accounts/01a28c81-20bb-7e4e-83c3-0a61a0abc4eb",
+   "http.url": "http://account-upstream:18081/api/v1/accounts/01a28c81-20bb-7e4e-83c3-0a61a0abc4eb"
+  }
+ },
+ {
+  "service": "account-service",
+  "name": "security filterchain before",
+  "spanId": "yYVCPZhzGS8=",
+  "parent": "fn8B1Xb1wq4=",
+  "startMs": 1797653642064,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "account-service",
+  "name": "secured request",
+  "spanId": "ljvtnN4eR6Q=",
+  "parent": "fn8B1Xb1wq4=",
+  "startMs": 1797653642064,
+  "durationMs": 1,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "account-service",
+  "name": "authorize request",
+  "spanId": "xevh56BYs9g=",
+  "parent": "yYVCPZhzGS8=",
+  "startMs": 1797653642064,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "account-service",
+  "name": "http get /api/v1/accounts/{accountId}",
+  "spanId": "fn8B1Xb1wq4=",
+  "parent": "RwYaEz/oCWE=",
+  "startMs": 1797653642064,
+  "durationMs": 1,
+  "status": "UNSET",
+  "attributes": {
+   "method": "GET",
+   "outcome": "SUCCESS",
+   "status": "200",
+   "uri": "/api/v1/accounts/{accountId}",
+   "http.url": "/api/v1/accounts/01a28c81-20bb-7e4e-83c3-0a61a0abc4eb"
+  }
+ },
+ {
+  "service": "account-service",
+  "name": "authenticate bearertoken",
+  "spanId": "j1jNzUzs6bU=",
+  "parent": "yYVCPZhzGS8=",
+  "startMs": 1797653642064,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "account-service",
+  "name": "authorize method",
+  "spanId": "HAsot6m3TUw=",
+  "parent": "ljvtnN4eR6Q=",
+  "startMs": 1797653642065,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "account-service",
+  "name": "security filterchain after",
+  "spanId": "mTdENHOdx7c=",
+  "parent": "fn8B1Xb1wq4=",
+  "startMs": 1797653642066,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "transfer-service",
+  "name": "http get",
+  "spanId": "oW8vxwK1hxc=",
+  "parent": "Chbp9CDzgxQ=",
+  "startMs": 1797653642068,
+  "durationMs": 5,
+  "status": "UNSET",
+  "attributes": {
+   "client.name": "account-upstream",
+   "method": "GET",
+   "outcome": "SUCCESS",
+   "status": "200",
+   "uri": "/api/v1/accounts/01a28c81-2026-7132-91aa-6fe414253ce8/status",
+   "http.url": "http://account-upstream:18081/api/v1/accounts/01a28c81-2026-7132-91aa-6fe414253ce8/status"
+  }
+ },
+ {
+  "service": "account-service",
+  "name": "authorize method",
+  "spanId": "HkXfYr6t7aw=",
+  "parent": "Wb4CJRrgZsI=",
+  "startMs": 1797653642071,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "account-service",
+  "name": "secured request",
+  "spanId": "Wb4CJRrgZsI=",
+  "parent": "TnTr137Nq1o=",
+  "startMs": 1797653642071,
+  "durationMs": 1,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "account-service",
+  "name": "authenticate bearertoken",
+  "spanId": "c6YZu4Ho6dE=",
+  "parent": "ynN8iJ/9ohU=",
+  "startMs": 1797653642071,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "account-service",
+  "name": "http get /api/v1/accounts/{accountId}/status",
+  "spanId": "TnTr137Nq1o=",
+  "parent": "oW8vxwK1hxc=",
+  "startMs": 1797653642071,
+  "durationMs": 1,
+  "status": "UNSET",
+  "attributes": {
+   "method": "GET",
+   "outcome": "SUCCESS",
+   "status": "200",
+   "uri": "/api/v1/accounts/{accountId}/status",
+   "http.url": "/api/v1/accounts/01a28c81-2026-7132-91aa-6fe414253ce8/status"
+  }
+ },
+ {
+  "service": "account-service",
+  "name": "security filterchain before",
+  "spanId": "ynN8iJ/9ohU=",
+  "parent": "TnTr137Nq1o=",
+  "startMs": 1797653642071,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "account-service",
+  "name": "authorize request",
+  "spanId": "iZHbrgqGFDE=",
+  "parent": "ynN8iJ/9ohU=",
+  "startMs": 1797653642071,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "account-service",
+  "name": "security filterchain after",
+  "spanId": "stx2tO3NEYo=",
+  "parent": "TnTr137Nq1o=",
+  "startMs": 1797653642073,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "transfer-service",
+  "name": "http post",
+  "spanId": "GYv0mpFHZds=",
+  "parent": "Chbp9CDzgxQ=",
+  "startMs": 1797653642076,
+  "durationMs": 3,
+  "status": "UNSET",
+  "attributes": {
+   "client.name": "risk-upstream",
+   "method": "POST",
+   "outcome": "SUCCESS",
+   "status": "200",
+   "uri": "/api/v1/risk-decisions",
+   "http.url": "http://risk-upstream:18086/api/v1/risk-decisions"
+  }
+ },
+ {
+  "service": "transfer-service",
+  "name": "http post",
+  "spanId": "1ZavCeh7vR4=",
+  "parent": "Chbp9CDzgxQ=",
+  "startMs": 1797653642081,
+  "durationMs": 7,
+  "status": "STATUS_CODE_ERROR",
+  "attributes": {
+   "client.name": "ledger-upstream",
+   "method": "POST",
+   "outcome": "CLIENT_ERROR",
+   "status": "422",
+   "uri": "/api/v1/postings",
+   "http.url": "http://ledger-upstream:18082/api/v1/postings"
+  }
+ },
+ {
+  "service": "ledger-service",
+  "name": "security filterchain before",
+  "spanId": "H77ig7CK2bg=",
+  "parent": "EI2u3W6YMeE=",
+  "startMs": 1797653642083,
+  "durationMs": 1,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "ledger-service",
+  "name": "authenticate bearertoken",
+  "spanId": "/8d/K3q3vnc=",
+  "parent": "H77ig7CK2bg=",
+  "startMs": 1797653642083,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "ledger-service",
+  "name": "http post /api/v1/postings",
+  "spanId": "EI2u3W6YMeE=",
+  "parent": "1ZavCeh7vR4=",
+  "startMs": 1797653642083,
+  "durationMs": 4,
+  "status": "UNSET",
+  "attributes": {
+   "method": "POST",
+   "outcome": "CLIENT_ERROR",
+   "status": "422",
+   "uri": "/api/v1/postings",
+   "http.url": "/api/v1/postings"
+  }
+ },
+ {
+  "service": "ledger-service",
+  "name": "secured request",
+  "spanId": "ct6KT/QDwqU=",
+  "parent": "EI2u3W6YMeE=",
+  "startMs": 1797653642084,
+  "durationMs": 2,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "ledger-service",
+  "name": "authorize method",
+  "spanId": "4nh5jGt7AVA=",
+  "parent": "ct6KT/QDwqU=",
+  "startMs": 1797653642084,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "ledger-service",
+  "name": "authorize request",
+  "spanId": "J1/swG7xB+M=",
+  "parent": "H77ig7CK2bg=",
+  "startMs": 1797653642084,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "ledger-service",
+  "name": "security filterchain after",
+  "spanId": "njLGgjJZyIo=",
+  "parent": "EI2u3W6YMeE=",
+  "startMs": 1797653642087,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ },
+ {
+  "service": "transfer-service",
+  "name": "security filterchain after",
+  "spanId": "Nhd61NfuNuM=",
+  "parent": "MYtcC6veI9Y=",
+  "startMs": 1797653642092,
+  "durationMs": 0,
+  "status": "UNSET",
+  "attributes": {}
+ }
+]

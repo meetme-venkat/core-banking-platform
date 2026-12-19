@@ -76,7 +76,12 @@ public final class RulesInvestigator {
         List<Anomaly> outbox = bad.stream().filter(a -> a.subject().startsWith("outbox_")).toList();
         Set<String> outboxServices = outbox.stream().map(a -> a.label("service")).filter(Objects::nonNull).collect(Collectors.toSet());
         List<Anomaly> customerFacing = bad.stream().filter(a -> a.subject().startsWith("transfer_")).toList();
-        if (outboxServices.size() >= 2 || (!outbox.isEmpty() && customerFacing.isEmpty())) {
+        // A cause comes before its effects: a backlog that starts minutes after other symptoms is a consequence
+        // (for example the surge when stuck work is re-posted), unless the producers themselves log publish errors.
+        Instant outboxOnset = outbox.stream().map(Anomaly::onset).min(Comparator.naturalOrder()).orElse(null);
+        boolean publishErrors = bad.stream().anyMatch(a -> a.kind() == Anomaly.Kind.LOG && "kafka".equals(Signals.component(a)));
+        boolean outboxFirst = outboxOnset != null && !outboxOnset.isAfter(onset.plusSeconds(60));
+        if ((outboxFirst || publishErrors) && (outboxServices.size() >= 2 || (!outbox.isEmpty() && customerFacing.isEmpty()))) {
             return kafka(bundle, outbox, bad, onset, outboxServices);
         }
 
@@ -176,8 +181,8 @@ public final class RulesInvestigator {
             category = Category.DEPENDENCY_LATENCY;
             if (scraped && !depServerErrors) {
                 component = "network path transfer-service -> " + dep;
-                ruled.addAll(healthy(bundle, bad, "http_server_p99_seconds", dep + " itself",
-                        "Its own server latency and errors stayed at baseline, so the delay is between the services"));
+                ruled.addAll(healthyFor(bundle, bad, "http_server_p99_seconds", "service=" + dep, dep + " itself",
+                        "Its own server latency stayed at baseline while callers waited, so the delay is between the services"));
             } else {
                 component = dep;
             }
@@ -190,7 +195,8 @@ public final class RulesInvestigator {
             component = "network path transfer-service -> " + dep;
             mechanism = "Calls to %s timed out while %s itself stayed healthy, so requests were slow or lost on the way. ".formatted(dep, dep)
                     + "Outcomes became unknown and the breaker opened.";
-            ruled.addAll(healthy(bundle, bad, "http_server_5xx_rate", dep + " itself", "No server errors on " + dep));
+            ruled.addAll(healthyFor(bundle, bad, "http_server_p99_seconds", "service=" + dep, dep + " itself",
+                    "Its own server latency stayed at baseline while callers timed out"));
         } else {
             category = Category.DEPENDENCY_DOWN;
             component = dep;
@@ -198,6 +204,7 @@ public final class RulesInvestigator {
                     .formatted(dep, hits.stream().anyMatch(a -> a.subject().equals("circuit_breaker_state")) ? " and its circuit breaker opened" : "");
         }
         ruled.addAll(healthy(bundle, bad, "outbox_pending", "Kafka / event publishing", "Outbox backlog stayed at its baseline"));
+        ruled.addAll(lateBacklog(bad, onset));
         ruled.addAll(deploysRuledOut(bundle, onset));
         String failClosed = dep.equals("fraud-risk-service") ? " Risk is fail-closed, so nothing was posted without a decision." : "";
         return report(bundle.incident().id(), category, component, "%s %s.%s".formatted(component,
@@ -245,6 +252,31 @@ public final class RulesInvestigator {
             }
         }
         return n;
+    }
+
+    /** Like healthy(), for the series of one family whose labels contain a filter (e.g. one service). */
+    private List<RuledOut> healthyFor(Bundle bundle, List<Anomaly> bad, String metric, String labelFilter, String candidate, String reason) {
+        List<String> ids = bundle.metrics().getOrDefault(metric, List.of()).stream().filter(x -> x.labels().contains(labelFilter))
+                .map(Bundle.Series::id).toList();
+        if (ids.isEmpty() || bad.stream().anyMatch(a -> ids.contains(a.evidenceId()))) {
+            return List.of();
+        }
+        return List.of(new RuledOut(candidate, reason, ids.stream().limit(2).toList()));
+    }
+
+    private static List<RuledOut> lateBacklog(List<Anomaly> bad, Instant onset) {
+        List<Anomaly> outbox = bad.stream().filter(a -> a.subject().equals("outbox_pending")).toList();
+        if (outbox.isEmpty()) {
+            return List.of();
+        }
+        Instant first = outbox.stream().map(Anomaly::onset).min(Comparator.naturalOrder()).orElseThrow();
+        if (!first.isAfter(onset.plusSeconds(60))) {
+            return List.of();
+        }
+        return List.of(new RuledOut("Kafka / event publishing",
+                "The outbox backlog began at %s, %d s after the first symptom, with no publish errors: a consequence (the burst of "
+                        .formatted(first, java.time.Duration.between(onset, first).toSeconds())
+                        + "events when held-up work completed), not the cause", outbox.stream().map(Anomaly::evidenceId).limit(2).toList()));
     }
 
     private List<RuledOut> deploysRuledOut(Bundle bundle, Instant onset) {

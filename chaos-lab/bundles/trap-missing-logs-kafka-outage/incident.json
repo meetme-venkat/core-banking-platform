@@ -1,0 +1,16 @@
+{
+ "id": "trap-missing-logs-kafka-outage",
+ "pagedAt": "2026-12-19T04:23:15Z",
+ "source": "alert",
+ "text": "OutboxBacklog: outbox has events older than 60s on several services.",
+ "window": {
+  "start": "2026-12-19T04:20:45Z",
+  "end": "2026-12-19T04:25:35Z"
+ },
+ "environment": "core-banking local stack (compose)",
+ "services": [
+  "account-service",
+  "ledger-service",
+  "transfer-service"
+ ]
+}

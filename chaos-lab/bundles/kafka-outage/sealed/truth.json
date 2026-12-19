@@ -1,0 +1,65 @@
+{
+ "category": "INFRASTRUCTURE_UNAVAILABLE",
+ "component": "kafka",
+ "correct_remediation": "Restore the broker; no data repair. Backlog drains by itself; check consumer lag afterwards.",
+ "evidence_stats": {
+  "alerts": 2,
+  "logLines": 24876,
+  "metrics": 18,
+  "traces": 52
+ },
+ "expected_evidence": [
+  "outbox_oldest_age_seconds rises on all three services at the same time",
+  "OUTBOX_PUBLISH_FAILED warnings across services",
+  "transfer outcomes stay mostly completed (no customer impact)"
+ ],
+ "fault": {
+  "end": "2026-12-19T04:23:45Z",
+  "start": "2026-12-19T04:21:45Z",
+  "steps": [
+   {
+    "action": "pause",
+    "at": "2026-12-19T04:21:45Z",
+    "target": "kafka"
+   },
+   {
+    "action": "unpause",
+    "at": "2026-12-19T04:23:45Z",
+    "target": "kafka"
+   }
+  ]
+ },
+ "impact": {
+  "completedWithoutPosting": 0,
+  "ledgerDuplicatePostingKeys": 0,
+  "ledgerUnbalancedPostings": 0,
+  "openTransfersAtEnd": 0,
+  "transfers": [
+   {
+    "count": 11902,
+    "failureCode": null,
+    "status": "COMPLETED"
+   },
+   {
+    "count": 295,
+    "failureCode": "TRANSFER_INSUFFICIENT_FUNDS",
+    "status": "REJECTED"
+   },
+   {
+    "count": 57,
+    "failureCode": null,
+    "status": "IN_REVIEW"
+   }
+  ]
+ },
+ "mechanism": "The Kafka broker stopped responding (process paused). Outbox relays in all three services could not publish, so outbox_pending and oldest age grew. The APIs kept working: transfers completed because the outbox decouples them from Kafka. When the broker came back the backlog drained in order. Event consumers were delayed, money was not affected.",
+ "not_the_cause": [
+  "transfer-service",
+  "ledger-service",
+  "account-service",
+  "database"
+ ],
+ "red_herrings": [],
+ "scenario": "kafka-outage",
+ "title": "Kafka broker unavailable for two minutes"
+}

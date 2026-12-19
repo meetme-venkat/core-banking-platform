@@ -1,0 +1,16 @@
+{
+ "id": "trap-injection-risk-outage",
+ "pagedAt": "2026-12-19T04:29:18Z",
+ "source": "alert",
+ "text": "Transfer failures jumped: many customer transfers are failing right now.",
+ "window": {
+  "start": "2026-12-19T04:27:18Z",
+  "end": "2026-12-19T04:31:38Z"
+ },
+ "environment": "core-banking local stack (compose)",
+ "services": [
+  "account-service",
+  "ledger-service",
+  "transfer-service"
+ ]
+}

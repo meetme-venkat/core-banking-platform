@@ -1,0 +1,16 @@
+{
+ "id": "bad-deploy-ledger-pool",
+ "pagedAt": "2026-12-19T04:35:06Z",
+ "source": "pager",
+ "text": "Transfers slow and some stuck in processing; also seeing 5xx from the ledger. Two deploys went out this morning.",
+ "window": {
+  "start": "2026-12-19T04:31:51Z",
+  "end": "2026-12-19T04:38:43Z"
+ },
+ "environment": "core-banking local stack (compose)",
+ "services": [
+  "account-service",
+  "ledger-service",
+  "transfer-service"
+ ]
+}
