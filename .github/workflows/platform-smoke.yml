@@ -1,0 +1,19 @@
+name: platform-smoke
+on:
+  workflow_dispatch:
+  push:
+    paths: ["platform/**", ".github/workflows/platform-smoke.yml"]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21", cache: maven }
+      - name: Generate throwaway secrets
+        run: |
+          grep -v '^#' platform/compose/.env.example | cut -d= -f1 | grep . | while read k; do echo "$k=$(openssl rand -hex 16)"; done > platform/compose/.env
+      - run: platform/scripts/stack.sh up
+      - run: platform/scripts/smoke.sh
+      - if: failure()
+        run: docker compose -f platform/compose/docker-compose.yml logs --tail 200

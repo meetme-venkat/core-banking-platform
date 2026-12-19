@@ -24,7 +24,8 @@ final class Callers {
         }
         String client = Optional.ofNullable(jwt.getClaimAsString("azp")).orElse(Optional.ofNullable(jwt.getClaimAsString("client_id")).orElse(jwt.getSubject()));
         Optional<UUID> party = Optional.ofNullable(jwt.getClaimAsString("party_id")).flatMap(Callers::uuid);
-        return new Caller(jwt.getSubject(), client, party, Set.copyOf(scopes));
+        String subject = jwt.getSubject() != null ? jwt.getSubject() : "client:" + client; // service tokens may carry no sub
+        return new Caller(subject, client, party, Set.copyOf(scopes));
     }
 
     private static Optional<UUID> uuid(String v) {

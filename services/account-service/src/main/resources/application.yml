@@ -68,3 +68,6 @@ logging:
   structured:
     format:
       console: logstash
+    json:
+      add:
+        service: account-service

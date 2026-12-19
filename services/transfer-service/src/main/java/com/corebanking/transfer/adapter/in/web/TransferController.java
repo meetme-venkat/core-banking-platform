@@ -73,6 +73,6 @@ class TransferController {
                 return Optional.empty();
             }
         });
-        return new TransferService.Caller(jwt.getSubject(), client, party, Set.copyOf(scopes), jwt.getTokenValue());
+        return new TransferService.Caller(jwt.getSubject() != null ? jwt.getSubject() : "client:" + client, client, party, Set.copyOf(scopes), jwt.getTokenValue());
     }
 }

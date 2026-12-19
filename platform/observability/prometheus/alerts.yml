@@ -1,0 +1,61 @@
+# These alerts are the entry points for an investigation. Each names the evidence to pull first.
+groups:
+  - name: core-banking
+    rules:
+      - alert: ServiceDown
+        expr: up{job="core-banking"} == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations:
+          summary: "{{ $labels.service }} is not answering scrapes"
+          evidence: "container restarts, last logs of the service, Postgres and Kafka health"
+
+      - alert: LedgerInvariantViolation
+        expr: max(banking_ledger_invariant_violations) > 0
+        for: 0m
+        labels: { severity: critical, domain: ledger }
+        annotations:
+          summary: "Ledger journal check failed ({{ $labels.invariant }})"
+          evidence: "logs with errorCode=LEDGER_INVARIANT_VIOLATION, recent postings, any manual SQL access"
+
+      - alert: TransferPostingUnknown
+        expr: max(banking_transfer_posting_unknown) > 0
+        for: 5m
+        labels: { severity: high, domain: transfer }
+        annotations:
+          summary: "{{ $value }} transfers have an unknown posting outcome for 5m"
+          evidence: "ledger-service latency and errors, resilience4j circuit state for ledger-service, transfer logs TRANSFER_POSTING_UNKNOWN"
+
+      - alert: OutboxBacklog
+        expr: max by (service) (banking_outbox_oldest_age_seconds) > 60
+        for: 2m
+        labels: { severity: high }
+        annotations:
+          summary: "{{ $labels.service }} outbox has events older than 60s"
+          evidence: "OUTBOX_PUBLISH_FAILED warnings, Kafka broker health, banking_outbox_pending"
+
+      - alert: CircuitBreakerOpen
+        expr: max by (service, name) (resilience4j_circuitbreaker_state{state="open"}) == 1
+        for: 1m
+        labels: { severity: high }
+        annotations:
+          summary: "{{ $labels.service }} stopped calling {{ $labels.name }} (circuit open)"
+          evidence: "error rate and latency of {{ $labels.name }}, its recent deploys"
+
+      - alert: HighServerErrorRate
+        expr: |
+          sum by (service) (rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+            / sum by (service) (rate(http_server_requests_seconds_count[5m])) > 0.05
+        for: 5m
+        labels: { severity: high }
+        annotations:
+          summary: "{{ $labels.service }} 5xx above 5% for 5m"
+          evidence: "logs with errorCode=INTERNAL_ERROR, traces with error status"
+
+      - alert: TransferFailureSpike
+        expr: sum by (failureCode) (rate(banking_transfer_failures_total[5m])) > 0.5
+        for: 5m
+        labels: { severity: medium, domain: transfer }
+        annotations:
+          summary: "Transfers failing with {{ $labels.failureCode }}"
+          evidence: "dependency named by the failure code, account status changes, risk decisions"

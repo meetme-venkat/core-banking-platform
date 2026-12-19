@@ -78,3 +78,6 @@ logging:
   structured:
     format:
       console: logstash
+    json:
+      add:
+        service: transfer-service

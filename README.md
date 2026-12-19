@@ -13,7 +13,7 @@ Synthetic data only. No real money, no real customers.
 | Account service (01) | `services/account-service/` | Done: 223 tests on real Postgres and Kafka |
 | Ledger service (02) | `services/ledger-service/` | Done: invariants enforced in code and database, 15 tests |
 | Transfer service (03) | `services/transfer-service/` | Done: POSTING_UNKNOWN settled by idempotent re-post, 11 tests |
-| Infrastructure (12), Observability (11) | `platform/` | Planned |
+| Infrastructure (12), Observability (11) | [`platform/`](platform/) | Done: compose stack + Keycloak + OTel/Prometheus/Loki/Tempo/Grafana, smoke test passes |
 | Reconciliation (04), Fraud & risk (06), Payment (07), Beneficiary (05), Notification (08), API gateway (09) | `services/` | Planned |
 | Integration tests (13), Chaos lab (14) | `testing/` | Planned |
 | RCA agent (15) | `rca-agent/` | Planned |

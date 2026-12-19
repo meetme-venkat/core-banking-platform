@@ -115,6 +115,6 @@ class LedgerController {
             scopes.addAll(Arrays.asList(s.split(" ")));
         }
         String client = jwt.getClaimAsString("azp") != null ? jwt.getClaimAsString("azp") : jwt.getSubject();
-        return new Caller(jwt.getSubject(), client, Set.copyOf(scopes));
+        return new Caller(jwt.getSubject() != null ? jwt.getSubject() : "client:" + client, client, Set.copyOf(scopes));
     }
 }

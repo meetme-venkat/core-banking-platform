@@ -1,0 +1,47 @@
+{
+  "mappings": [
+    {
+      "priority": 1,
+      "request": {
+        "method": "POST",
+        "urlPath": "/api/v1/risk-decisions",
+        "bodyPatterns": [
+          {
+            "matchesJsonPath": "$.amount[?(@.amountMinor > 1000000)]"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "decision": "REVIEW",
+          "reasonCodes": [
+            "AMOUNT_ABOVE_STUB_LIMIT"
+          ],
+          "policyVersion": "dev-stub-1"
+        }
+      }
+    },
+    {
+      "priority": 2,
+      "request": {
+        "method": "POST",
+        "urlPath": "/api/v1/risk-decisions"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "decision": "APPROVE",
+          "reasonCodes": [],
+          "policyVersion": "dev-stub-1"
+        }
+      }
+    }
+  ]
+}

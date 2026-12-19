@@ -1,0 +1,57 @@
+receivers:
+  otlp:
+    protocols:
+      http: { endpoint: 0.0.0.0:4318 }
+      grpc: { endpoint: 0.0.0.0:4317 }
+  # Service logs: the containers write JSON lines to stdout; Docker stores them here.
+  filelog:
+    include: [/var/lib/docker/containers/*/*-json.log]
+    start_at: end
+    include_file_path: true
+    operators:
+      - type: json_parser            # Docker wrapper {"log": "...", "stream": "...", "time": "..."}
+        timestamp: { parse_from: attributes.time, layout_type: gotime, layout: "2006-01-02T15:04:05.999999999Z07:00" }
+      - type: move
+        from: attributes.log
+        to: body
+      - type: json_parser            # the service's own structured line (logstash format)
+        parse_from: body
+        if: 'body matches "^\\{"'
+        on_error: send_quiet
+      - type: filter                 # only our services (they add "service" to every line)
+        expr: 'attributes.service == nil'
+      - type: move
+        from: attributes.service
+        to: resource["service.name"]
+      - type: move
+        from: attributes.message
+        to: body
+        on_error: send_quiet
+      - type: severity_parser
+        parse_from: attributes.level
+        on_error: send_quiet
+
+processors:
+  batch: {}
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 400
+
+exporters:
+  otlphttp/tempo:
+    endpoint: http://tempo:4318
+    tls: { insecure: true }
+  otlphttp/loki:
+    endpoint: http://loki:3100/otlp
+    tls: { insecure: true }
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlphttp/tempo]
+    logs:
+      receivers: [filelog, otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlphttp/loki]

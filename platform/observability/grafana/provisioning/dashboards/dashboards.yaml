@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: core-banking
+    folder: Core banking
+    type: file
+    options: { path: /var/lib/grafana/dashboards }
