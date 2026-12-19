@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.core-banking.example/beneficiary/BeneficiaryActivated.v1.json",
+  "title": "BeneficiaryActivated payload, version 1",
+  "x-event-type": "BeneficiaryActivated",
+  "x-event-version": 1,
+  "x-producer": "beneficiary-service",
+  "x-topic": "banking.beneficiary.events.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "beneficiaryId",
+    "activatedAt"
+  ],
+  "properties": {
+    "beneficiaryId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Beneficiary id",
+      "x-pii": "reference"
+    },
+    "activatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When",
+      "x-pii": "none"
+    }
+  }
+}

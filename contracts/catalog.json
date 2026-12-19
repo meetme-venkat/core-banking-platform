@@ -1,0 +1,234 @@
+{
+  "events": [
+    {
+      "eventType": "AccountCreated",
+      "eventVersion": 1,
+      "domain": "account",
+      "producer": "account-service",
+      "topic": "banking.account.events.v1",
+      "aggregateType": "Account",
+      "partitionKey": "accountId",
+      "schema": "schemas/account/AccountCreated.v1.json"
+    },
+    {
+      "eventType": "AccountActivated",
+      "eventVersion": 1,
+      "domain": "account",
+      "producer": "account-service",
+      "topic": "banking.account.events.v1",
+      "aggregateType": "Account",
+      "partitionKey": "accountId",
+      "schema": "schemas/account/AccountActivated.v1.json"
+    },
+    {
+      "eventType": "AccountBlocked",
+      "eventVersion": 1,
+      "domain": "account",
+      "producer": "account-service",
+      "topic": "banking.account.events.v1",
+      "aggregateType": "Account",
+      "partitionKey": "accountId",
+      "schema": "schemas/account/AccountBlocked.v1.json"
+    },
+    {
+      "eventType": "AccountUnblocked",
+      "eventVersion": 1,
+      "domain": "account",
+      "producer": "account-service",
+      "topic": "banking.account.events.v1",
+      "aggregateType": "Account",
+      "partitionKey": "accountId",
+      "schema": "schemas/account/AccountUnblocked.v1.json"
+    },
+    {
+      "eventType": "AccountClosed",
+      "eventVersion": 1,
+      "domain": "account",
+      "producer": "account-service",
+      "topic": "banking.account.events.v1",
+      "aggregateType": "Account",
+      "partitionKey": "accountId",
+      "schema": "schemas/account/AccountClosed.v1.json"
+    },
+    {
+      "eventType": "PostingRecorded",
+      "eventVersion": 1,
+      "domain": "ledger",
+      "producer": "ledger-service",
+      "topic": "banking.ledger.events.v1",
+      "aggregateType": "Posting",
+      "partitionKey": "postingId",
+      "schema": "schemas/ledger/PostingRecorded.v1.json"
+    },
+    {
+      "eventType": "PostingReversed",
+      "eventVersion": 1,
+      "domain": "ledger",
+      "producer": "ledger-service",
+      "topic": "banking.ledger.events.v1",
+      "aggregateType": "Posting",
+      "partitionKey": "postingId",
+      "schema": "schemas/ledger/PostingReversed.v1.json"
+    },
+    {
+      "eventType": "TransferRequested",
+      "eventVersion": 1,
+      "domain": "transfer",
+      "producer": "transfer-service",
+      "topic": "banking.transfer.events.v1",
+      "aggregateType": "Transfer",
+      "partitionKey": "transferId",
+      "schema": "schemas/transfer/TransferRequested.v1.json"
+    },
+    {
+      "eventType": "TransferCompleted",
+      "eventVersion": 1,
+      "domain": "transfer",
+      "producer": "transfer-service",
+      "topic": "banking.transfer.events.v1",
+      "aggregateType": "Transfer",
+      "partitionKey": "transferId",
+      "schema": "schemas/transfer/TransferCompleted.v1.json"
+    },
+    {
+      "eventType": "TransferFailed",
+      "eventVersion": 1,
+      "domain": "transfer",
+      "producer": "transfer-service",
+      "topic": "banking.transfer.events.v1",
+      "aggregateType": "Transfer",
+      "partitionKey": "transferId",
+      "schema": "schemas/transfer/TransferFailed.v1.json"
+    },
+    {
+      "eventType": "TransferReversed",
+      "eventVersion": 1,
+      "domain": "transfer",
+      "producer": "transfer-service",
+      "topic": "banking.transfer.events.v1",
+      "aggregateType": "Transfer",
+      "partitionKey": "transferId",
+      "schema": "schemas/transfer/TransferReversed.v1.json"
+    },
+    {
+      "eventType": "RiskDecisionMade",
+      "eventVersion": 1,
+      "domain": "risk",
+      "producer": "fraud-risk-service",
+      "topic": "banking.risk.decisions.v1",
+      "aggregateType": "RiskDecision",
+      "partitionKey": "decisionId",
+      "schema": "schemas/risk/RiskDecisionMade.v1.json"
+    },
+    {
+      "eventType": "PaymentInitiated",
+      "eventVersion": 1,
+      "domain": "payment",
+      "producer": "payment-service",
+      "topic": "banking.payment.events.v1",
+      "aggregateType": "Payment",
+      "partitionKey": "paymentId",
+      "schema": "schemas/payment/PaymentInitiated.v1.json"
+    },
+    {
+      "eventType": "PaymentCaptured",
+      "eventVersion": 1,
+      "domain": "payment",
+      "producer": "payment-service",
+      "topic": "banking.payment.events.v1",
+      "aggregateType": "Payment",
+      "partitionKey": "paymentId",
+      "schema": "schemas/payment/PaymentCaptured.v1.json"
+    },
+    {
+      "eventType": "PaymentFailed",
+      "eventVersion": 1,
+      "domain": "payment",
+      "producer": "payment-service",
+      "topic": "banking.payment.events.v1",
+      "aggregateType": "Payment",
+      "partitionKey": "paymentId",
+      "schema": "schemas/payment/PaymentFailed.v1.json"
+    },
+    {
+      "eventType": "PaymentRefunded",
+      "eventVersion": 1,
+      "domain": "payment",
+      "producer": "payment-service",
+      "topic": "banking.payment.events.v1",
+      "aggregateType": "Payment",
+      "partitionKey": "paymentId",
+      "schema": "schemas/payment/PaymentRefunded.v1.json"
+    },
+    {
+      "eventType": "BeneficiaryAdded",
+      "eventVersion": 1,
+      "domain": "beneficiary",
+      "producer": "beneficiary-service",
+      "topic": "banking.beneficiary.events.v1",
+      "aggregateType": "Beneficiary",
+      "partitionKey": "beneficiaryId",
+      "schema": "schemas/beneficiary/BeneficiaryAdded.v1.json"
+    },
+    {
+      "eventType": "BeneficiaryActivated",
+      "eventVersion": 1,
+      "domain": "beneficiary",
+      "producer": "beneficiary-service",
+      "topic": "banking.beneficiary.events.v1",
+      "aggregateType": "Beneficiary",
+      "partitionKey": "beneficiaryId",
+      "schema": "schemas/beneficiary/BeneficiaryActivated.v1.json"
+    },
+    {
+      "eventType": "BeneficiaryBlocked",
+      "eventVersion": 1,
+      "domain": "beneficiary",
+      "producer": "beneficiary-service",
+      "topic": "banking.beneficiary.events.v1",
+      "aggregateType": "Beneficiary",
+      "partitionKey": "beneficiaryId",
+      "schema": "schemas/beneficiary/BeneficiaryBlocked.v1.json"
+    },
+    {
+      "eventType": "FindingRaised",
+      "eventVersion": 1,
+      "domain": "reconciliation",
+      "producer": "reconciliation-service",
+      "topic": "banking.reconciliation.findings.v1",
+      "aggregateType": "Finding",
+      "partitionKey": "findingId",
+      "schema": "schemas/reconciliation/FindingRaised.v1.json"
+    },
+    {
+      "eventType": "FindingResolved",
+      "eventVersion": 1,
+      "domain": "reconciliation",
+      "producer": "reconciliation-service",
+      "topic": "banking.reconciliation.findings.v1",
+      "aggregateType": "Finding",
+      "partitionKey": "findingId",
+      "schema": "schemas/reconciliation/FindingResolved.v1.json"
+    },
+    {
+      "eventType": "NotificationDelivered",
+      "eventVersion": 1,
+      "domain": "notification",
+      "producer": "notification-service",
+      "topic": "banking.notification.events.v1",
+      "aggregateType": "Notification",
+      "partitionKey": "notificationId",
+      "schema": "schemas/notification/NotificationDelivered.v1.json"
+    },
+    {
+      "eventType": "NotificationFailed",
+      "eventVersion": 1,
+      "domain": "notification",
+      "producer": "notification-service",
+      "topic": "banking.notification.events.v1",
+      "aggregateType": "Notification",
+      "partitionKey": "notificationId",
+      "schema": "schemas/notification/NotificationFailed.v1.json"
+    }
+  ]
+}

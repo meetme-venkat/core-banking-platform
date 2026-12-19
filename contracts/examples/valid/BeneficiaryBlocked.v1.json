@@ -1,0 +1,18 @@
+{
+  "eventId": "0193f3a0-0000-7000-8000-000000000918",
+  "eventType": "BeneficiaryBlocked",
+  "eventVersion": 1,
+  "source": "beneficiary-service",
+  "aggregateType": "Beneficiary",
+  "aggregateId": "0193f3a0-0000-7000-8000-000000000001",
+  "aggregateVersion": 1,
+  "occurredAt": "2026-12-19T08:00:00.123Z",
+  "correlationId": "corr-18",
+  "causationId": "req-18",
+  "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+  "payload": {
+    "beneficiaryId": "0193f3a0-0000-7000-8000-000000000001",
+    "reasonCode": "CUSTOMER_REQUEST",
+    "blockedAt": "2026-12-19T08:00:00.123Z"
+  }
+}

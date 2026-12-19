@@ -1,0 +1,18 @@
+name: independence
+# ADR-001: every folder builds alone. Fail if any pom has a non-Boot parent, a root aggregator exists,
+# or a pom points at a sibling folder.
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No root aggregator
+        run: test ! -f pom.xml
+      - name: Parents are Spring Boot or absent
+        run: |
+          bad=$(grep -l "<parent>" $(git ls-files '*pom.xml') | xargs -r grep -L "spring-boot-starter-parent" || true)
+          if [ -n "$bad" ]; then echo "Forbidden parent in: $bad"; exit 1; fi
+      - name: No sibling module or relativePath references
+        run: |
+          if git grep -nE "<module>|<relativePath>\.\." -- '*pom.xml'; then exit 1; fi

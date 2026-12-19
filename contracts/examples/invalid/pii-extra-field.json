@@ -1,0 +1,26 @@
+{
+  "reason": "payloads reject unknown fields, so names can't slip in",
+  "expectMessageContaining": "customerName",
+  "event": {
+    "eventId": "0193f3a0-0000-7000-8000-000000000900",
+    "eventType": "AccountCreated",
+    "eventVersion": 1,
+    "source": "account-service",
+    "aggregateType": "Account",
+    "aggregateId": "0193f3a0-0000-7000-8000-000000000001",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-19T08:00:00.123Z",
+    "correlationId": "corr-0",
+    "causationId": "req-0",
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+    "payload": {
+      "accountId": "0193f3a0-0000-7000-8000-000000000001",
+      "partyId": "0193f3a0-0000-7000-8000-000000000002",
+      "maskedAccountNumber": "********9012",
+      "accountType": "CURRENT",
+      "currency": "GBP",
+      "status": "PENDING_ACTIVATION",
+      "customerName": "Jane Doe"
+    }
+  }
+}

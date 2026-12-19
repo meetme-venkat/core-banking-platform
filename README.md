@@ -9,8 +9,8 @@ Synthetic data only. No real money, no real customers.
 | Component | Folder | Status |
 |---|---|---|
 | Platform architecture (Prompt 00) | [`docs/`](docs/) | Phase A done |
-| Event contracts (10) | `contracts/` | Next |
-| Account service (01) | `services/account-service/` | Planned |
+| Event contracts (10) | [`contracts/`](contracts/) | Done: 23 events, 8 topics, 119 tests |
+| Account service (01) | `services/account-service/` | Next |
 | Ledger service (02) | `services/ledger-service/` | Planned |
 | Transfer service (03) | `services/transfer-service/` | Planned |
 | Infrastructure (12), Observability (11) | `platform/` | Planned |

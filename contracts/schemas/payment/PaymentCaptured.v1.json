@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.core-banking.example/payment/PaymentCaptured.v1.json",
+  "title": "PaymentCaptured payload, version 1",
+  "x-event-type": "PaymentCaptured",
+  "x-event-version": 1,
+  "x-producer": "payment-service",
+  "x-topic": "banking.payment.events.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "paymentId",
+    "providerReference",
+    "capturedAt",
+    "postingId"
+  ],
+  "properties": {
+    "paymentId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Payment id",
+      "x-pii": "reference"
+    },
+    "providerReference": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Provider reference",
+      "x-pii": "none"
+    },
+    "capturedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When",
+      "x-pii": "none"
+    },
+    "postingId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Ledger posting",
+      "x-pii": "reference"
+    }
+  }
+}

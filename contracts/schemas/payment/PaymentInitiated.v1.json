@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.core-banking.example/payment/PaymentInitiated.v1.json",
+  "title": "PaymentInitiated payload, version 1",
+  "x-event-type": "PaymentInitiated",
+  "x-event-version": 1,
+  "x-producer": "payment-service",
+  "x-topic": "banking.payment.events.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "paymentId",
+    "debitAccountId",
+    "beneficiaryId",
+    "amount",
+    "provider"
+  ],
+  "properties": {
+    "paymentId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Payment id",
+      "x-pii": "reference"
+    },
+    "debitAccountId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "From",
+      "x-pii": "reference"
+    },
+    "beneficiaryId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Payee",
+      "x-pii": "reference"
+    },
+    "amount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amountMinor",
+        "currency"
+      ],
+      "properties": {
+        "amountMinor": {
+          "type": "integer",
+          "minimum": 0,
+          "x-pii": "none",
+          "description": "Amount in minor units (ADR-006)"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "x-pii": "none"
+        }
+      },
+      "x-pii": "none",
+      "description": "Amount"
+    },
+    "provider": {
+      "type": "string",
+      "maxLength": 32,
+      "description": "Provider name",
+      "x-pii": "none"
+    }
+  }
+}

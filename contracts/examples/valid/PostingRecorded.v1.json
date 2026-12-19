@@ -1,0 +1,38 @@
+{
+  "eventId": "0193f3a0-0000-7000-8000-000000000905",
+  "eventType": "PostingRecorded",
+  "eventVersion": 1,
+  "source": "ledger-service",
+  "aggregateType": "Posting",
+  "aggregateId": "0193f3a0-0000-7000-8000-000000000001",
+  "aggregateVersion": 1,
+  "occurredAt": "2026-12-19T08:00:00.123Z",
+  "correlationId": "corr-5",
+  "causationId": "req-5",
+  "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+  "payload": {
+    "postingId": "0193f3a0-0000-7000-8000-000000000001",
+    "postingKey": "sample-postingKey",
+    "postingSequence": 42,
+    "currency": "GBP",
+    "entries": [
+      {
+        "accountId": "0193f3a0-0000-7000-8000-000000000011",
+        "side": "DEBIT",
+        "amount": {
+          "amountMinor": 12500,
+          "currency": "GBP"
+        }
+      },
+      {
+        "accountId": "0193f3a0-0000-7000-8000-000000000012",
+        "side": "CREDIT",
+        "amount": {
+          "amountMinor": 12500,
+          "currency": "GBP"
+        }
+      }
+    ],
+    "valueDate": "2026-12-19"
+  }
+}

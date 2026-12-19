@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.core-banking.example/risk/RiskDecisionMade.v1.json",
+  "title": "RiskDecisionMade payload, version 1",
+  "x-event-type": "RiskDecisionMade",
+  "x-event-version": 1,
+  "x-producer": "fraud-risk-service",
+  "x-topic": "banking.risk.decisions.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decisionId",
+    "decisionKey",
+    "subjectType",
+    "subjectId",
+    "decision",
+    "reasonCodes",
+    "policyVersion"
+  ],
+  "properties": {
+    "decisionId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Decision id",
+      "x-pii": "reference"
+    },
+    "decisionKey": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Idempotency key, e.g. transferId",
+      "x-pii": "none"
+    },
+    "subjectType": {
+      "type": "string",
+      "enum": [
+        "TRANSFER",
+        "PAYMENT",
+        "BENEFICIARY"
+      ],
+      "description": "What was assessed",
+      "x-pii": "none"
+    },
+    "subjectId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Assessed id",
+      "x-pii": "reference"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "APPROVE",
+        "REVIEW",
+        "REJECT"
+      ],
+      "description": "Outcome",
+      "x-pii": "none"
+    },
+    "reasonCodes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 64,
+        "description": "Reason",
+        "x-pii": "none",
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      },
+      "description": "Rules that fired",
+      "x-pii": "none"
+    },
+    "policyVersion": {
+      "type": "string",
+      "maxLength": 32,
+      "description": "Policy version",
+      "x-pii": "none"
+    }
+  }
+}

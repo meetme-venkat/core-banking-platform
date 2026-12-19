@@ -1,0 +1,23 @@
+{
+  "eventId": "0193f3a0-0000-7000-8000-000000000919",
+  "eventType": "FindingRaised",
+  "eventVersion": 1,
+  "source": "reconciliation-service",
+  "aggregateType": "Finding",
+  "aggregateId": "0193f3a0-0000-7000-8000-000000000001",
+  "aggregateVersion": 1,
+  "occurredAt": "2026-12-19T08:00:00.123Z",
+  "correlationId": "corr-19",
+  "causationId": "req-19",
+  "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+  "payload": {
+    "findingId": "0193f3a0-0000-7000-8000-000000000001",
+    "findingType": "TRANSFER_WITHOUT_POSTING",
+    "severity": "LOW",
+    "subjectIds": [
+      "0193f3a0-0000-7000-8000-000000000004"
+    ],
+    "detectedAt": "2026-12-19T08:00:00.123Z",
+    "evidenceSummary": "sample-evidenceSummary"
+  }
+}

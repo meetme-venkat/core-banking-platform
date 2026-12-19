@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.core-banking.example/ledger/PostingRecorded.v1.json",
+  "title": "PostingRecorded payload, version 1",
+  "x-event-type": "PostingRecorded",
+  "x-event-version": 1,
+  "x-producer": "ledger-service",
+  "x-topic": "banking.ledger.events.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "postingId",
+    "postingKey",
+    "postingSequence",
+    "currency",
+    "entries",
+    "valueDate"
+  ],
+  "properties": {
+    "postingId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Posting id",
+      "x-pii": "reference"
+    },
+    "postingKey": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Idempotency key of the posting, e.g. the transferId",
+      "x-pii": "none"
+    },
+    "postingSequence": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Global ledger sequence",
+      "x-pii": "none"
+    },
+    "currency": {
+      "type": "string",
+      "maxLength": 3,
+      "description": "ISO 4217",
+      "x-pii": "none",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 2,
+      "description": "Legs; debits equal credits",
+      "x-pii": "none",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "accountId",
+          "side",
+          "amount"
+        ],
+        "x-pii": "none",
+        "properties": {
+          "accountId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Ledger account",
+            "x-pii": "reference"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "DEBIT",
+              "CREDIT"
+            ],
+            "description": "Leg side",
+            "x-pii": "none"
+          },
+          "amount": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "amountMinor",
+              "currency"
+            ],
+            "properties": {
+              "amountMinor": {
+                "type": "integer",
+                "minimum": 0,
+                "x-pii": "none",
+                "description": "Amount in minor units (ADR-006)"
+              },
+              "currency": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$",
+                "x-pii": "none"
+              }
+            },
+            "x-pii": "none",
+            "description": "Leg amount"
+          }
+        }
+      }
+    },
+    "valueDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Value date",
+      "x-pii": "none"
+    }
+  }
+}

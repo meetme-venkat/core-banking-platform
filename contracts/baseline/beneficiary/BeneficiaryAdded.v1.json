@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.core-banking.example/beneficiary/BeneficiaryAdded.v1.json",
+  "title": "BeneficiaryAdded payload, version 1",
+  "x-event-type": "BeneficiaryAdded",
+  "x-event-version": 1,
+  "x-producer": "beneficiary-service",
+  "x-topic": "banking.beneficiary.events.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "beneficiaryId",
+    "ownerAccountId",
+    "maskedAccountNumber",
+    "status"
+  ],
+  "properties": {
+    "beneficiaryId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Beneficiary id",
+      "x-pii": "reference"
+    },
+    "ownerAccountId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Account that owns this payee",
+      "x-pii": "reference"
+    },
+    "maskedAccountNumber": {
+      "type": "string",
+      "pattern": "^\\*{4,}[0-9]{4}$",
+      "description": "Payee account number (masked, last 4 only)",
+      "x-pii": "masked"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PENDING"
+      ],
+      "description": "Initial status",
+      "x-pii": "none"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "eventId": "0193f3a0-0000-7000-8000-000000000912",
+  "eventType": "PaymentInitiated",
+  "eventVersion": 1,
+  "source": "payment-service",
+  "aggregateType": "Payment",
+  "aggregateId": "0193f3a0-0000-7000-8000-000000000001",
+  "aggregateVersion": 1,
+  "occurredAt": "2026-12-19T08:00:00.123Z",
+  "correlationId": "corr-12",
+  "causationId": "req-12",
+  "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+  "payload": {
+    "paymentId": "0193f3a0-0000-7000-8000-000000000001",
+    "debitAccountId": "0193f3a0-0000-7000-8000-000000000002",
+    "beneficiaryId": "0193f3a0-0000-7000-8000-000000000003",
+    "amount": {
+      "amountMinor": 12500,
+      "currency": "GBP"
+    },
+    "provider": "sample-provider"
+  }
+}

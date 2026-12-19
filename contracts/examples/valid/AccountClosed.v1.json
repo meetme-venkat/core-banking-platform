@@ -1,0 +1,18 @@
+{
+  "eventId": "0193f3a0-0000-7000-8000-000000000904",
+  "eventType": "AccountClosed",
+  "eventVersion": 1,
+  "source": "account-service",
+  "aggregateType": "Account",
+  "aggregateId": "0193f3a0-0000-7000-8000-000000000001",
+  "aggregateVersion": 1,
+  "occurredAt": "2026-12-19T08:00:00.123Z",
+  "correlationId": "corr-4",
+  "causationId": "req-4",
+  "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+  "payload": {
+    "accountId": "0193f3a0-0000-7000-8000-000000000001",
+    "closedAt": "2026-12-19T08:00:00.123Z",
+    "reasonCode": "CUSTOMER_REQUEST"
+  }
+}

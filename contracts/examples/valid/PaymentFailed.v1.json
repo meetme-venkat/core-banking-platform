@@ -1,0 +1,18 @@
+{
+  "eventId": "0193f3a0-0000-7000-8000-000000000914",
+  "eventType": "PaymentFailed",
+  "eventVersion": 1,
+  "source": "payment-service",
+  "aggregateType": "Payment",
+  "aggregateId": "0193f3a0-0000-7000-8000-000000000001",
+  "aggregateVersion": 1,
+  "occurredAt": "2026-12-19T08:00:00.123Z",
+  "correlationId": "corr-14",
+  "causationId": "req-14",
+  "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+  "payload": {
+    "paymentId": "0193f3a0-0000-7000-8000-000000000001",
+    "failureCode": "CUSTOMER_REQUEST",
+    "failedAt": "2026-12-19T08:00:00.123Z"
+  }
+}

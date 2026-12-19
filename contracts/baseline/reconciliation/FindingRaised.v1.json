@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.core-banking.example/reconciliation/FindingRaised.v1.json",
+  "title": "FindingRaised payload, version 1",
+  "x-event-type": "FindingRaised",
+  "x-event-version": 1,
+  "x-producer": "reconciliation-service",
+  "x-topic": "banking.reconciliation.findings.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "findingId",
+    "findingType",
+    "severity",
+    "subjectIds",
+    "detectedAt",
+    "evidenceSummary"
+  ],
+  "properties": {
+    "findingId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Finding id",
+      "x-pii": "reference"
+    },
+    "findingType": {
+      "type": "string",
+      "enum": [
+        "TRANSFER_WITHOUT_POSTING",
+        "POSTING_WITHOUT_TRANSFER",
+        "AMOUNT_MISMATCH",
+        "DUPLICATE_POSTING",
+        "STALE_OUTBOX",
+        "STUCK_TRANSFER"
+      ],
+      "description": "Kind",
+      "x-pii": "none"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "description": "Severity",
+      "x-pii": "none"
+    },
+    "subjectIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Involved id",
+        "x-pii": "reference"
+      },
+      "minItems": 1,
+      "description": "Ids involved",
+      "x-pii": "none"
+    },
+    "detectedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When",
+      "x-pii": "none"
+    },
+    "evidenceSummary": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Machine-generated evidence summary, no PII",
+      "x-pii": "none"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "eventId": "0193f3a0-0000-7000-8000-000000000921",
+  "eventType": "NotificationDelivered",
+  "eventVersion": 1,
+  "source": "notification-service",
+  "aggregateType": "Notification",
+  "aggregateId": "0193f3a0-0000-7000-8000-000000000001",
+  "aggregateVersion": 1,
+  "occurredAt": "2026-12-19T08:00:00.123Z",
+  "correlationId": "corr-21",
+  "causationId": "req-21",
+  "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+  "payload": {
+    "notificationId": "0193f3a0-0000-7000-8000-000000000001",
+    "channel": "EMAIL",
+    "templateId": "sample-templateId",
+    "triggerEventId": "0193f3a0-0000-7000-8000-000000000004",
+    "deliveredAt": "2026-12-19T08:00:00.123Z"
+  }
+}

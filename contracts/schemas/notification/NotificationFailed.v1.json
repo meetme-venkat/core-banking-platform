@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.core-banking.example/notification/NotificationFailed.v1.json",
+  "title": "NotificationFailed payload, version 1",
+  "x-event-type": "NotificationFailed",
+  "x-event-version": 1,
+  "x-producer": "notification-service",
+  "x-topic": "banking.notification.events.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "notificationId",
+    "channel",
+    "failureCode",
+    "triggerEventId",
+    "failedAt"
+  ],
+  "properties": {
+    "notificationId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Notification id",
+      "x-pii": "reference"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "EMAIL",
+        "SMS",
+        "PUSH"
+      ],
+      "description": "Channel",
+      "x-pii": "none"
+    },
+    "failureCode": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Why",
+      "x-pii": "none",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "triggerEventId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Event that caused it",
+      "x-pii": "reference"
+    },
+    "failedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When",
+      "x-pii": "none"
+    }
+  }
+}

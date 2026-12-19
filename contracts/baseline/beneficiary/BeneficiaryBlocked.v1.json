@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.core-banking.example/beneficiary/BeneficiaryBlocked.v1.json",
+  "title": "BeneficiaryBlocked payload, version 1",
+  "x-event-type": "BeneficiaryBlocked",
+  "x-event-version": 1,
+  "x-producer": "beneficiary-service",
+  "x-topic": "banking.beneficiary.events.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "beneficiaryId",
+    "reasonCode",
+    "blockedAt"
+  ],
+  "properties": {
+    "beneficiaryId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Beneficiary id",
+      "x-pii": "reference"
+    },
+    "reasonCode": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Why",
+      "x-pii": "none",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "blockedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When",
+      "x-pii": "none"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "eventId": "0193f3a0-0000-7000-8000-000000000908",
+  "eventType": "TransferCompleted",
+  "eventVersion": 1,
+  "source": "transfer-service",
+  "aggregateType": "Transfer",
+  "aggregateId": "0193f3a0-0000-7000-8000-000000000001",
+  "aggregateVersion": 1,
+  "occurredAt": "2026-12-19T08:00:00.123Z",
+  "correlationId": "corr-8",
+  "causationId": "req-8",
+  "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+  "payload": {
+    "transferId": "0193f3a0-0000-7000-8000-000000000001",
+    "debitAccountId": "0193f3a0-0000-7000-8000-000000000002",
+    "creditAccountId": "0193f3a0-0000-7000-8000-000000000003",
+    "amount": {
+      "amountMinor": 12500,
+      "currency": "GBP"
+    },
+    "postingId": "0193f3a0-0000-7000-8000-000000000005",
+    "completedAt": "2026-12-19T08:00:00.123Z"
+  }
+}

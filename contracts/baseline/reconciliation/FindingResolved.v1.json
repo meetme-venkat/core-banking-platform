@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.core-banking.example/reconciliation/FindingResolved.v1.json",
+  "title": "FindingResolved payload, version 1",
+  "x-event-type": "FindingResolved",
+  "x-event-version": 1,
+  "x-producer": "reconciliation-service",
+  "x-topic": "banking.reconciliation.findings.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "findingId",
+    "resolution",
+    "resolvedAt"
+  ],
+  "properties": {
+    "findingId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Finding id",
+      "x-pii": "reference"
+    },
+    "resolution": {
+      "type": "string",
+      "enum": [
+        "FALSE_POSITIVE",
+        "RESOLVED_BY_REVERSAL",
+        "RESOLVED_SELF_HEALED",
+        "ACCEPTED_RISK"
+      ],
+      "description": "How",
+      "x-pii": "none"
+    },
+    "resolvedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When",
+      "x-pii": "none"
+    }
+  }
+}

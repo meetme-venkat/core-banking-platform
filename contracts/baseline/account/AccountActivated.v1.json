@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.core-banking.example/account/AccountActivated.v1.json",
+  "title": "AccountActivated payload, version 1",
+  "x-event-type": "AccountActivated",
+  "x-event-version": 1,
+  "x-producer": "account-service",
+  "x-topic": "banking.account.events.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "accountId",
+    "activatedAt"
+  ],
+  "properties": {
+    "accountId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Account id",
+      "x-pii": "reference"
+    },
+    "activatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it became ACTIVE",
+      "x-pii": "none"
+    }
+  }
+}

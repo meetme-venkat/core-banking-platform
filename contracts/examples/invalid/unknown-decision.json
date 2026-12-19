@@ -1,0 +1,28 @@
+{
+  "reason": "decision is APPROVE, REVIEW or REJECT",
+  "expectMessageContaining": "/decision",
+  "event": {
+    "eventId": "0193f3a0-0000-7000-8000-000000000911",
+    "eventType": "RiskDecisionMade",
+    "eventVersion": 1,
+    "source": "fraud-risk-service",
+    "aggregateType": "RiskDecision",
+    "aggregateId": "0193f3a0-0000-7000-8000-000000000001",
+    "aggregateVersion": 1,
+    "occurredAt": "2026-12-19T08:00:00.123Z",
+    "correlationId": "corr-11",
+    "causationId": "req-11",
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+    "payload": {
+      "decisionId": "0193f3a0-0000-7000-8000-000000000001",
+      "decisionKey": "sample-decisionKey",
+      "subjectType": "TRANSFER",
+      "subjectId": "0193f3a0-0000-7000-8000-000000000004",
+      "decision": "MAYBE",
+      "reasonCodes": [
+        "CUSTOMER_REQUEST"
+      ],
+      "policyVersion": "sample-policyVersion"
+    }
+  }
+}

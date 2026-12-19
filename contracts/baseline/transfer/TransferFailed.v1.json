@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.core-banking.example/transfer/TransferFailed.v1.json",
+  "title": "TransferFailed payload, version 1",
+  "x-event-type": "TransferFailed",
+  "x-event-version": 1,
+  "x-producer": "transfer-service",
+  "x-topic": "banking.transfer.events.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "transferId",
+    "failureCode",
+    "failedAt",
+    "posted"
+  ],
+  "properties": {
+    "transferId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Transfer id",
+      "x-pii": "reference"
+    },
+    "failureCode": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Stable failure code",
+      "x-pii": "none",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "failedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When",
+      "x-pii": "none"
+    },
+    "posted": {
+      "type": "boolean",
+      "const": false,
+      "description": "Always false: a failed transfer moved no money",
+      "x-pii": "none"
+    }
+  }
+}
