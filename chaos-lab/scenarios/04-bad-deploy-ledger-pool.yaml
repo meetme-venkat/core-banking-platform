@@ -1,0 +1,29 @@
+id: bad-deploy-ledger-pool
+title: Ledger deploy shrinks the database connection pool
+trigger:
+  source: pager
+  text: "Transfers slow and some stuck in processing; also seeing 5xx from the ledger. Two deploys went out this morning."
+baseline_seconds: 60
+page_after_seconds: 90
+threads: 16
+steps:
+  - { at: -45, action: deploy, service: account-service, version: "1.4.1", env: { FEATURE_STATEMENT_EXPORT: "true" }, note: "statement export flag" }
+  - { at: 0, action: deploy, service: ledger-service, version: "2.7.0", env: { LEDGER_DB_POOL: "1", SPRING_DATASOURCE_HIKARI_CONNECTIONTIMEOUT: "250" }, note: "tune datasource for smaller pods" }
+  - { at: 180, action: deploy, service: ledger-service, version: "2.7.1", env: {}, note: "rollback datasource tuning" }
+cooldown_seconds: 90
+truth:
+  category: BAD_CHANGE
+  component: ledger-service deploy 2.7.0 (datasource pool size 1, connection timeout 250 ms)
+  mechanism: >-
+    Deploy 2.7.0 of ledger-service cut the Hikari pool to 1 connection with a 250 ms acquire timeout. Under normal
+    load, requests and the outbox relay queued for the single connection; many timed out acquiring it and returned 500.
+    transfer-service treated ledger 5xx as unknown outcome (POSTING_UNKNOWN) and settled them later by idempotent
+    re-post. Rolled back by 2.7.1.
+  not_the_cause: [account-service deploy 1.4.1 (feature flag only; its restart causes a short TRANSFER_DEPENDENCY_UNAVAILABLE blip that clears before the ledger deploy), kafka, network]
+  expected_evidence:
+    - deploys.json ledger-service 2.7.0 config_diff LEDGER_DB_POOL=1 at fault start
+    - db_pool_max for ledger-service drops to 1; db_pool_pending > 0; db_connection_timeouts_rate > 0
+    - http_server_5xx_rate on ledger-service /api/v1/postings
+    - transfer_posting_unknown rises, recovers after 2.7.1
+  correct_remediation: "Roll back 2.7.0 (done by 2.7.1); add a deploy check that blocks pool sizes below the service's concurrency."
+  red_herrings: [account-service deploy 1.4.1]

@@ -7,7 +7,7 @@
         "urlPath": "/api/v1/risk-decisions",
         "bodyPatterns": [
           {
-            "matchesJsonPath": "$.amount[?(@.amountMinor > 1000000)]"
+            "matchesJsonPath": "$.amount[?(@.amountMinor > 100000000)]"
           }
         ]
       },

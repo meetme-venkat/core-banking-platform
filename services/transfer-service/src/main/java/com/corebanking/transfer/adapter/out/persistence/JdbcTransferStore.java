@@ -98,11 +98,12 @@ class JdbcTransferStore implements TransferStore {
     @Override
     @Transactional(propagation = Propagation.MANDATORY)
     public List<Transfer> lockStale(List<TransferStatus> statuses, Instant olderThan, int limit) {
-        // back off per attempt: 1x, 2x, 4x ... up to 60x the base age
+        // back off per attempt: 1x, 2x, 4x, 8x, then 12x the base age (5 s base: at most a minute between tries),
+        // so a backlog drains within about a minute of the dependency coming back
         return jdbc.sql("""
                 SELECT * FROM transfers
                 WHERE status IN (:st)
-                  AND updated_at < :older - (LEAST(power(2, posting_attempts), 60) - 1) * (now() - :older)
+                  AND updated_at < :older - (LEAST(power(2, posting_attempts), 12) - 1) * (now() - :older)
                 ORDER BY updated_at LIMIT :n FOR UPDATE SKIP LOCKED""")
                 .param("st", statuses.stream().map(Enum::name).toList()).param("older", utc(olderThan)).param("n", limit)
                 .query(JdbcTransferStore::map).list();

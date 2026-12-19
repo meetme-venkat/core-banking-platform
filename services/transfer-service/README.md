@@ -56,7 +56,9 @@ dependency has its own circuit breaker (`resilience4j_circuitbreaker_*` metrics)
 ## Recovery
 
 `TransferRecovery` runs every 2 s. POSTING_UNKNOWN is re-posted with the same key after 5 s, backing off per attempt
-up to 60x. RISK_APPROVED older than 60 s (the process died during the ledger call) is treated the same way.
+up to 12x (at most a minute between tries), 200 transfers per run, so a backlog drains within about a minute of the
+ledger coming back (found by the chaos lab: with 20 per run and 60x backoff, 5.7k transfers were still open 2 minutes
+after a ledger latency fault cleared). RISK_APPROVED older than 60 s (the process died during the ledger call) is treated the same way.
 REQUESTED or VALIDATED older than 60 s never reached the ledger and is failed with `TRANSFER_INTERRUPTED`.
 Rows are picked with `FOR UPDATE SKIP LOCKED`; two replicas racing on one transfer is harmless because the ledger
 replays the key and the state change is a compare-and-set.

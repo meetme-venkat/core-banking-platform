@@ -1,0 +1,5 @@
+[
+  { "name": "transfer_to_account", "listen": "0.0.0.0:18081", "upstream": "account-service:8080", "enabled": true },
+  { "name": "transfer_to_ledger",  "listen": "0.0.0.0:18082", "upstream": "ledger-service:8080",  "enabled": true },
+  { "name": "transfer_to_risk",    "listen": "0.0.0.0:18086", "upstream": "risk-stub:8080",       "enabled": true }
+]

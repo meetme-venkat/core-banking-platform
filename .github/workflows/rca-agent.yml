@@ -1,0 +1,21 @@
+name: rca-agent
+on:
+  push:
+    paths: ["rca-agent/**", "chaos-lab/bundles/**", ".github/workflows/rca-agent.yml"]
+  pull_request:
+    paths: ["rca-agent/**", "chaos-lab/bundles/**"]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rca-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21", cache: maven }
+      # Unit tests plus the regression gate over the recorded incidents (no model, no network).
+      - run: mvn -B verify
+      - run: java -jar target/rca-agent-0.1.0.jar --bundles=../chaos-lab/bundles --mode=rules --out=target/rca --gate=100
+      - uses: actions/upload-artifact@v4
+        with: { name: rca-scoreboard, path: rca-agent/target/rca }

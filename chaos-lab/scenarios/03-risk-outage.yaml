@@ -1,0 +1,25 @@
+id: risk-outage
+title: Risk decision service down
+trigger:
+  source: alert
+  text: "Transfer failures jumped: many customer transfers are failing right now."
+baseline_seconds: 60
+page_after_seconds: 60
+steps:
+  - { at: 0, action: stop, target: risk-stub }
+  - { at: 100, action: start, target: risk-stub }
+cooldown_seconds: 80
+truth:
+  category: DEPENDENCY_DOWN
+  component: fraud-risk-service (risk decisions)
+  mechanism: >-
+    The risk decision service was down. transfer-service fails closed: every transfer stopped at VALIDATED and was
+    FAILED with TRANSFER_RISK_UNAVAILABLE, before any posting. No money moved for those transfers; customers saw failures.
+  not_the_cause: [ledger-service, account-service, kafka, database]
+  expected_evidence:
+    - transfer_failures_rate failureCode=TRANSFER_RISK_UNAVAILABLE
+    - circuit_breaker_state name=fraud-risk-service open
+    - transfer-service logs 'Risk unavailable ... errorCode=TRANSFER_RISK_UNAVAILABLE'
+    - no change in ledger posting errors
+  correct_remediation: "Restore the risk service. Failed transfers are final and safe (posted=false); customers retry."
+  red_herrings: []

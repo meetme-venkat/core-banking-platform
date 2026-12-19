@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: rca-agent
+  main:
+    web-application-type: none
+    banner-mode: off
+  ai:
+    openai:
+      # Read from the environment only. Pick the model with SPRING_AI_OPENAI_CHAT_OPTIONS_MODEL.
+      api-key: ${OPENAI_API_KEY:not-set}
+logging:
+  level:
+    root: WARN
+    com.corebanking.rca: INFO
+    com.corebanking.rca.RcaAgentApplication: WARN

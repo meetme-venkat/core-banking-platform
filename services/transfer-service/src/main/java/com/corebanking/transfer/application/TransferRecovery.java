@@ -32,17 +32,20 @@ public class TransferRecovery {
     private final Clock clock;
     private final Duration staleAfter;
     private final Duration unknownRetryAfter;
+    private final int batchSize;
 
     public TransferRecovery(TransferStore store, TransferProcessor processor, TransactionTemplate tx, Clock clock,
                             JdbcClient jdbc, MeterRegistry meters,
                             @Value("${transfer.recovery.stale-after:60s}") Duration staleAfter,
-                            @Value("${transfer.recovery.unknown-retry-after:5s}") Duration unknownRetryAfter) {
+                            @Value("${transfer.recovery.unknown-retry-after:5s}") Duration unknownRetryAfter,
+                            @Value("${transfer.recovery.batch-size:200}") int batchSize) {
         this.store = store;
         this.processor = processor;
         this.tx = tx;
         this.clock = clock;
         this.staleAfter = staleAfter;
         this.unknownRetryAfter = unknownRetryAfter;
+        this.batchSize = batchSize;
         Gauge.builder("banking.transfer.posting_unknown", jdbc,
                 j -> j.sql("SELECT count(*) FROM transfers WHERE status = 'POSTING_UNKNOWN'").query(Long.class).single()).register(meters);
         Gauge.builder("banking.transfer.posting_unknown.oldest.age", jdbc,
@@ -57,8 +60,8 @@ public class TransferRecovery {
     }
 
     void resolveUnknown() {
-        List<Transfer> due = tx.execute(s -> store.lockStale(List.of(TransferStatus.POSTING_UNKNOWN), clock.instant().minus(unknownRetryAfter), 20));
-        List<Transfer> stuck = tx.execute(s -> store.lockStale(List.of(TransferStatus.RISK_APPROVED), clock.instant().minus(staleAfter), 20));
+        List<Transfer> due = tx.execute(s -> store.lockStale(List.of(TransferStatus.POSTING_UNKNOWN), clock.instant().minus(unknownRetryAfter), batchSize));
+        List<Transfer> stuck = tx.execute(s -> store.lockStale(List.of(TransferStatus.RISK_APPROVED), clock.instant().minus(staleAfter), batchSize));
         for (Transfer t : concat(due, stuck)) {
             log.info("Resolving transfer transferId={} status={} attempts={}", t.transferId(), t.status(), t.postingAttempts());
             processor.post(t, t.status());

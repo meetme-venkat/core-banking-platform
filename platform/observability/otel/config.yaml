@@ -33,6 +33,19 @@ receivers:
 
 processors:
   batch: {}
+  # keep the fields an investigator uses; drop file paths, duplicate timestamps and logstash bookkeeping
+  attributes/logs:
+    actions:
+      - { key: log.file.path, action: delete }
+      - { key: log.file.name, action: delete }
+      - { key: log_file_path, action: delete }
+      - { key: log_file_name, action: delete }
+      - { key: time, action: delete }
+      - { key: stream, action: delete }
+      - { key: "@timestamp", action: delete }
+      - { key: "@version", action: delete }
+      - { key: level_value, action: delete }
+      - { key: tags, action: delete }
   memory_limiter:
     check_interval: 1s
     limit_mib: 400
@@ -53,5 +66,5 @@ service:
       exporters: [otlphttp/tempo]
     logs:
       receivers: [filelog, otlp]
-      processors: [memory_limiter, batch]
+      processors: [memory_limiter, attributes/logs, batch]
       exporters: [otlphttp/loki]

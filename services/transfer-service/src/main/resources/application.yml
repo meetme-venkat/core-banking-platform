@@ -59,6 +59,15 @@ server:
     include-stacktrace: never
 
 management:
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true   # p99 per route in Prometheus
+        http.client.requests: true
+  otlp:
+    metrics:
+      export:
+        enabled: false   # metrics are scraped by Prometheus; traces go out over OTLP
   endpoints:
     web:
       exposure:

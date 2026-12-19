@@ -1,6 +1,8 @@
 auth_enabled: false
 server:
   http_listen_port: 3100
+  http_server_read_timeout: 5m
+  http_server_write_timeout: 5m
 common:
   path_prefix: /loki
   replication_factor: 1
@@ -15,5 +17,7 @@ schema_config:
       schema: v13
       index: { prefix: index_, period: 24h }
 limits_config:
+  query_timeout: 5m
+  max_entries_limit_per_query: 20000
   allow_structured_metadata: true
   volume_enabled: true

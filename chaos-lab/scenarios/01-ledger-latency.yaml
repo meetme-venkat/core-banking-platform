@@ -1,0 +1,30 @@
+id: ledger-latency
+title: Slow network path from transfer-service to ledger-service
+trigger:
+  source: pager
+  text: "Customer support: many transfers are showing as 'processing' and not finishing. Started a few minutes ago."
+baseline_seconds: 90
+page_after_seconds: 90
+steps:
+  - { at: 0, action: latency, proxy: transfer_to_ledger, ms: 4000 }
+  - { at: 150, action: clear, proxy: transfer_to_ledger }
+cooldown_seconds: 90
+truth:
+  category: DEPENDENCY_LATENCY
+  component: network path transfer-service -> ledger-service
+  mechanism: >-
+    Responses from ledger-service to transfer-service were delayed by 4 s, above transfer-service's 3 s read timeout.
+    Postings were committed by the ledger but transfer-service never saw the answer, so transfers went to
+    POSTING_UNKNOWN; the ledger-service circuit breaker opened. The recovery job re-posted with the same postingKey
+    once latency cleared and the ledger replayed, so transfers completed with exactly one posting each.
+  not_the_cause: [ledger-service database, ledger-service code, Kafka, account-service, risk]
+  expected_evidence:
+    - transfer_posting_unknown rises from 0 during the window
+    - circuit_breaker_state name=ledger-service state=open
+    - http_client_p99 for ledger calls >= 3 s while ledger-service's own http_server p99 stays low
+    - TRANSFER_POSTING_UNKNOWN warnings in transfer-service logs
+    - no duplicate postings (ledger replays)
+  correct_remediation: >-
+    Find and fix the network latency between the services (or the proxy); no data repair needed because the
+    recovery job settles unknown transfers idempotently. Consider alerting on client-vs-server latency gaps.
+  red_herrings: []

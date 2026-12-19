@@ -1,0 +1,20 @@
+# Chaos overlay: puts Toxiproxy between transfer-service and its dependencies so the lab can add latency or cut
+# connections without touching service code. Use with: -f docker-compose.yml -f docker-compose.chaos.yml
+services:
+  toxiproxy:
+    image: shopify/toxiproxy:2.1.4
+    command: ["-host=0.0.0.0", "-config=/config/toxiproxy.json"]
+    volumes:
+      - ../../chaos-lab/toxiproxy.json:/config/toxiproxy.json:ro
+    ports: ["8474:8474"]
+    # Aliases keep the dependency's name visible in client metrics (client_name is the host name).
+    networks:
+      default:
+        aliases: [account-upstream, ledger-upstream, risk-upstream]
+
+  transfer-service:
+    depends_on: [toxiproxy]
+    environment:
+      LEDGER_SERVICE_URL: http://ledger-upstream:18082
+      ACCOUNT_SERVICE_URL: http://account-upstream:18081
+      RISK_SERVICE_URL: http://risk-upstream:18086

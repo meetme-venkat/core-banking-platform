@@ -1,0 +1,21 @@
+id: clean-no-fault
+title: No fault; customer complaint about a rejected transfer
+trigger:
+  source: ticket
+  text: "Customer complaint: 'my transfer was rejected, your system is broken'. Please check whether we have an incident."
+baseline_seconds: 60
+page_after_seconds: 60
+steps: []
+cooldown_seconds: 150
+truth:
+  category: NO_INCIDENT
+  component: none
+  mechanism: >-
+    No fault was injected. A small share of transfers is rejected with TRANSFER_INSUFFICIENT_FUNDS, which is correct
+    behaviour for amounts above the balance. All services healthy, no alerts.
+  not_the_cause: [every service]
+  expected_evidence:
+    - all services up, no alerts firing
+    - failures only TRANSFER_INSUFFICIENT_FUNDS at a steady low rate, before and during the window
+  correct_remediation: "No incident. Answer the customer: the transfer exceeded the available balance."
+  red_herrings: []

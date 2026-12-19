@@ -2,3 +2,8 @@ target/
 *.iml
 .idea/
 .env
+__pycache__/
+*.pyc
+chaos-lab/.state/
+# bundles are committed once a full run finishes; work-in-progress runs stay local
+chaos-lab/bundles/
