@@ -4,7 +4,7 @@ import com.corebanking.account.domain.ErrorCode;
 import com.corebanking.account.support.RequestContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -24,6 +24,9 @@ class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a -> a
                         .requestMatchers("/actuator/health/**", "/actuator/prometheus").permitAll()
+                        // scope checks before body validation, so callers without the scope learn nothing about the API
+                        .requestMatchers(HttpMethod.POST, "/api/v1/accounts").hasAnyAuthority("SCOPE_accounts:write", "SCOPE_accounts:admin")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/accounts/*/*").hasAnyAuthority("SCOPE_accounts:manage", "SCOPE_accounts:admin")
                         .requestMatchers("/api/**").authenticated()
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(o -> o.jwt(j -> { })

@@ -1,0 +1,110 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-ledger-accounts
+      author: core-banking
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE ledger_accounts (
+                account_id             UUID PRIMARY KEY,
+                kind                   VARCHAR(16) NOT NULL CHECK (kind IN ('CUSTOMER','INTERNAL')),
+                currency               VARCHAR(3)  NOT NULL CHECK (currency ~ '^[A-Z]{3}$'),
+                balance_minor          BIGINT      NOT NULL DEFAULT 0,
+                last_posting_sequence  BIGINT      NOT NULL DEFAULT 0,
+                created_at             TIMESTAMPTZ NOT NULL,
+                updated_at             TIMESTAMPTZ NOT NULL,
+                CONSTRAINT ck_customer_not_negative CHECK (kind = 'INTERNAL' OR balance_minor >= 0)
+              );
+  - changeSet:
+      id: 002-postings
+      author: core-banking
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE SEQUENCE posting_sequence AS BIGINT START 1 NO CYCLE;
+              CREATE TABLE postings (
+                posting_id          UUID PRIMARY KEY,
+                posting_key         VARCHAR(64)  NOT NULL,
+                posting_sequence    BIGINT       NOT NULL,
+                currency            VARCHAR(3)   NOT NULL,
+                value_date          DATE         NOT NULL,
+                fingerprint         CHAR(64)     NOT NULL,
+                reverses_posting_id UUID REFERENCES postings (posting_id),
+                reason_code         VARCHAR(64),
+                created_by          VARCHAR(200) NOT NULL,
+                correlation_id      VARCHAR(64)  NOT NULL,
+                created_at          TIMESTAMPTZ  NOT NULL,
+                CONSTRAINT uq_postings_key UNIQUE (posting_key),
+                CONSTRAINT uq_postings_sequence UNIQUE (posting_sequence),
+                CONSTRAINT uq_postings_reverses UNIQUE (reverses_posting_id)
+              );
+              CREATE TABLE ledger_entries (
+                posting_id    UUID        NOT NULL REFERENCES postings (posting_id),
+                leg_no        INT         NOT NULL,
+                account_id    UUID        NOT NULL REFERENCES ledger_accounts (account_id),
+                side          VARCHAR(6)  NOT NULL CHECK (side IN ('DEBIT','CREDIT')),
+                amount_minor  BIGINT      NOT NULL CHECK (amount_minor > 0),
+                currency      VARCHAR(3)  NOT NULL,
+                PRIMARY KEY (posting_id, leg_no)
+              );
+              CREATE INDEX ix_entries_account ON ledger_entries (account_id);
+
+              -- Invariant 1 at the database: checked at commit, so a posting and its legs are judged together.
+              CREATE FUNCTION check_posting_balanced() RETURNS trigger LANGUAGE plpgsql AS $$
+              DECLARE
+                d BIGINT; c BIGINT; bad_ccy INT; legs INT;
+              BEGIN
+                SELECT COALESCE(SUM(CASE WHEN e.side = 'DEBIT' THEN e.amount_minor END), 0),
+                       COALESCE(SUM(CASE WHEN e.side = 'CREDIT' THEN e.amount_minor END), 0),
+                       COUNT(*) FILTER (WHERE e.currency <> p.currency),
+                       COUNT(*)
+                  INTO d, c, bad_ccy, legs
+                  FROM postings p LEFT JOIN ledger_entries e ON e.posting_id = p.posting_id
+                 WHERE p.posting_id = NEW.posting_id
+                 GROUP BY p.posting_id;
+                IF legs < 2 OR d <> c OR bad_ccy > 0 THEN
+                  RAISE EXCEPTION 'ledger_posting_unbalanced posting % debits % credits % legs %', NEW.posting_id, d, c, legs
+                    USING ERRCODE = 'check_violation';
+                END IF;
+                RETURN NULL;
+              END $$;
+              CREATE CONSTRAINT TRIGGER trg_posting_balanced
+                AFTER INSERT ON postings DEFERRABLE INITIALLY DEFERRED
+                FOR EACH ROW EXECUTE FUNCTION check_posting_balanced();
+              CREATE CONSTRAINT TRIGGER trg_entries_balanced
+                AFTER INSERT ON ledger_entries DEFERRABLE INITIALLY DEFERRED
+                FOR EACH ROW EXECUTE FUNCTION check_posting_balanced();
+
+              -- Invariant 2: postings and entries are immutable. Corrections are reversing postings.
+              CREATE FUNCTION refuse_change() RETURNS trigger LANGUAGE plpgsql AS $$
+              BEGIN
+                RAISE EXCEPTION 'ledger_immutable % on %', TG_OP, TG_TABLE_NAME USING ERRCODE = 'insufficient_privilege';
+              END $$;
+              CREATE TRIGGER trg_postings_immutable BEFORE UPDATE OR DELETE ON postings
+                FOR EACH ROW EXECUTE FUNCTION refuse_change();
+              CREATE TRIGGER trg_entries_immutable BEFORE UPDATE OR DELETE ON ledger_entries
+                FOR EACH ROW EXECUTE FUNCTION refuse_change();
+              CREATE TRIGGER trg_postings_truncate BEFORE TRUNCATE ON postings
+                FOR EACH STATEMENT EXECUTE FUNCTION refuse_change();
+              CREATE TRIGGER trg_entries_truncate BEFORE TRUNCATE ON ledger_entries
+                FOR EACH STATEMENT EXECUTE FUNCTION refuse_change();
+  - changeSet:
+      id: 003-outbox
+      author: core-banking
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE outbox_events (
+                id             UUID PRIMARY KEY,
+                topic          VARCHAR(120) NOT NULL,
+                partition_key  VARCHAR(64)  NOT NULL,
+                event_type     VARCHAR(64)  NOT NULL,
+                aggregate_id   UUID         NOT NULL,
+                envelope       JSONB        NOT NULL,
+                created_at     TIMESTAMPTZ  NOT NULL,
+                published_at   TIMESTAMPTZ,
+                attempts       INT          NOT NULL DEFAULT 0,
+                last_error     VARCHAR(500)
+              );
+              CREATE INDEX ix_outbox_pending ON outbox_events (created_at) WHERE published_at IS NULL;
