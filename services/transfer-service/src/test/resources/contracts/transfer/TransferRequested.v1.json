@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.core-banking.example/transfer/TransferRequested.v1.json",
+  "title": "TransferRequested payload, version 1",
+  "x-event-type": "TransferRequested",
+  "x-event-version": 1,
+  "x-producer": "transfer-service",
+  "x-topic": "banking.transfer.events.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "transferId",
+    "debitAccountId",
+    "creditAccountId",
+    "amount"
+  ],
+  "properties": {
+    "transferId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Transfer id",
+      "x-pii": "reference"
+    },
+    "debitAccountId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "From",
+      "x-pii": "reference"
+    },
+    "creditAccountId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "To",
+      "x-pii": "reference"
+    },
+    "amount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amountMinor",
+        "currency"
+      ],
+      "properties": {
+        "amountMinor": {
+          "type": "integer",
+          "minimum": 0,
+          "x-pii": "none",
+          "description": "Amount in minor units (ADR-006)"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "x-pii": "none"
+        }
+      },
+      "x-pii": "none",
+      "description": "Amount"
+    },
+    "reference": {
+      "type": "string",
+      "maxLength": 140,
+      "description": "Customer reference, free text without PII",
+      "x-pii": "none"
+    }
+  }
+}

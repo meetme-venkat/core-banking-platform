@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.core-banking.example/envelope/EventEnvelope.v1.json",
+  "title": "Standard event envelope, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId",
+    "eventType",
+    "eventVersion",
+    "source",
+    "aggregateType",
+    "aggregateId",
+    "aggregateVersion",
+    "occurredAt",
+    "correlationId",
+    "causationId",
+    "payload"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique event id (UUIDv7); consumer dedupe key",
+      "x-pii": "none"
+    },
+    "eventType": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Event type",
+      "x-pii": "none",
+      "pattern": "^[A-Z][A-Za-z]+$"
+    },
+    "eventVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "x-pii": "none",
+      "description": "Payload schema version"
+    },
+    "source": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Producing service",
+      "x-pii": "none",
+      "pattern": "^[a-z][a-z0-9-]+$"
+    },
+    "aggregateType": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Aggregate type",
+      "x-pii": "none",
+      "pattern": "^[A-Z][A-Za-z]+$"
+    },
+    "aggregateId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Aggregate id",
+      "x-pii": "reference"
+    },
+    "aggregateVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "x-pii": "none",
+      "description": "Monotonic version per aggregate"
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the change committed (UTC)",
+      "x-pii": "none"
+    },
+    "correlationId": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Originating business request id",
+      "x-pii": "none"
+    },
+    "causationId": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Id of the event or request that directly caused this one",
+      "x-pii": "none"
+    },
+    "traceparent": {
+      "type": "string",
+      "maxLength": 55,
+      "description": "W3C trace context",
+      "x-pii": "none",
+      "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Validated against schemas/<domain>/<eventType>.v<eventVersion>.json",
+      "x-pii": "none"
+    }
+  }
+}
