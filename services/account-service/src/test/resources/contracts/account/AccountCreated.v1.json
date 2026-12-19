@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.core-banking.example/account/AccountCreated.v1.json",
+  "title": "AccountCreated payload, version 1",
+  "x-event-type": "AccountCreated",
+  "x-event-version": 1,
+  "x-producer": "account-service",
+  "x-topic": "banking.account.events.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "accountId",
+    "partyId",
+    "maskedAccountNumber",
+    "accountType",
+    "currency",
+    "status"
+  ],
+  "properties": {
+    "accountId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Account id",
+      "x-pii": "reference"
+    },
+    "partyId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Opaque external owner reference (hash in logs)",
+      "x-pii": "reference"
+    },
+    "maskedAccountNumber": {
+      "type": "string",
+      "pattern": "^\\*{4,}[0-9]{4}$",
+      "description": "Account number (masked, last 4 only)",
+      "x-pii": "masked"
+    },
+    "accountType": {
+      "type": "string",
+      "enum": [
+        "CURRENT",
+        "SAVINGS"
+      ],
+      "description": "Account type",
+      "x-pii": "none"
+    },
+    "currency": {
+      "type": "string",
+      "maxLength": 3,
+      "description": "ISO 4217",
+      "x-pii": "none",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PENDING_ACTIVATION"
+      ],
+      "description": "Initial status",
+      "x-pii": "none"
+    }
+  }
+}

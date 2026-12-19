@@ -10,7 +10,7 @@ Synthetic data only. No real money, no real customers.
 |---|---|---|
 | Platform architecture (Prompt 00) | [`docs/`](docs/) | Phase A done |
 | Event contracts (10) | [`contracts/`](contracts/) | Done: 23 events, 8 topics, 119 tests |
-| Account service (01) | `services/account-service/` | Next |
+| Account service (01) | `services/account-service/` | Done: 223 tests on real Postgres and Kafka |
 | Ledger service (02) | `services/ledger-service/` | Planned |
 | Transfer service (03) | `services/transfer-service/` | Planned |
 | Infrastructure (12), Observability (11) | `platform/` | Planned |

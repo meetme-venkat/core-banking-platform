@@ -1,0 +1,80 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-accounts
+      author: core-banking
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE accounts (
+                id              UUID PRIMARY KEY,
+                account_number  VARCHAR(12)  NOT NULL,
+                party_id        UUID         NOT NULL,
+                account_type    VARCHAR(16)  NOT NULL CHECK (account_type IN ('CURRENT','SAVINGS')),
+                currency        VARCHAR(3)   NOT NULL CHECK (currency ~ '^[A-Z]{3}$'),
+                status          VARCHAR(24)  NOT NULL CHECK (status IN ('PENDING_ACTIVATION','ACTIVE','BLOCKED','CLOSED')),
+                version         BIGINT       NOT NULL,
+                created_at      TIMESTAMPTZ  NOT NULL,
+                updated_at      TIMESTAMPTZ  NOT NULL,
+                closed_at       TIMESTAMPTZ,
+                CONSTRAINT uq_accounts_number UNIQUE (account_number),
+                CONSTRAINT ck_closed_at CHECK ((status = 'CLOSED') = (closed_at IS NOT NULL))
+              );
+              CREATE INDEX ix_accounts_party ON accounts (party_id);
+  - changeSet:
+      id: 002-idempotency
+      author: core-banking
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE account_idempotency (
+                scope          VARCHAR(200) NOT NULL,
+                idem_key       VARCHAR(64)  NOT NULL,
+                fingerprint    CHAR(64)     NOT NULL,
+                state          VARCHAR(16)  NOT NULL CHECK (state IN ('IN_PROGRESS','COMPLETED')),
+                http_status    INT,
+                response_body  TEXT,
+                created_at     TIMESTAMPTZ  NOT NULL,
+                completed_at   TIMESTAMPTZ,
+                PRIMARY KEY (scope, idem_key)
+              );
+              CREATE INDEX ix_idempotency_created ON account_idempotency (created_at);
+  - changeSet:
+      id: 003-outbox
+      author: core-banking
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE outbox_events (
+                id             UUID PRIMARY KEY,
+                topic          VARCHAR(120) NOT NULL,
+                partition_key  VARCHAR(64)  NOT NULL,
+                event_type     VARCHAR(64)  NOT NULL,
+                aggregate_id   UUID         NOT NULL,
+                envelope       JSONB        NOT NULL,
+                created_at     TIMESTAMPTZ  NOT NULL,
+                published_at   TIMESTAMPTZ,
+                attempts       INT          NOT NULL DEFAULT 0,
+                last_error     VARCHAR(500)
+              );
+              CREATE INDEX ix_outbox_pending ON outbox_events (created_at) WHERE published_at IS NULL;
+  - changeSet:
+      id: 004-audit
+      author: core-banking
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE account_audit (
+                id              UUID PRIMARY KEY,
+                account_id      UUID         NOT NULL REFERENCES accounts (id),
+                action          VARCHAR(24)  NOT NULL,
+                from_status     VARCHAR(24),
+                to_status       VARCHAR(24)  NOT NULL,
+                actor           VARCHAR(200) NOT NULL,
+                reason_code     VARCHAR(64),
+                correlation_id  VARCHAR(64)  NOT NULL,
+                occurred_at     TIMESTAMPTZ  NOT NULL
+              );
+              CREATE INDEX ix_audit_account ON account_audit (account_id, occurred_at);
+              -- Append-only: updates and deletes are refused at the database.
+              CREATE RULE account_audit_no_update AS ON UPDATE TO account_audit DO INSTEAD NOTHING;
+              CREATE RULE account_audit_no_delete AS ON DELETE TO account_audit DO INSTEAD NOTHING;
